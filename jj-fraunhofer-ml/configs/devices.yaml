@@ -10,7 +10,7 @@
 # 磁厚度 d_eff = L_j + λ_L1 + λ_L2（垂直膜面场几何；见 physics/applicability.py 文档）。
 
 version: "1.0"
-updated: "2026-11-03"
+updated: "2026-12-15"
 note: >
   三个实测器件来自 Ghatak 2018 (arXiv:1803.09976)、Suominen 2017 (PRB 95, 035307)、
   Kim 2025 (arXiv:2510.03736)；两个"archetype"是工艺代表值，用来覆盖高 j_c / 高 λ_L
@@ -21,7 +21,7 @@ materials:
     label: "Al（蒸发或外延薄膜）"
     lambda_L_0_nm: {value: 16, grade: B, source: "Suominen2017 正文：λ_L = 16 nm（引 Khukhareva 1963）；Meservey & Schwartz 1969 同值"}
     Tc_K: {value: 1.20, grade: B, source: "Al 块材 Tc = 1.18–1.20 K（教科书值）"}
-    d_sc_nm: {range: [30, 100], grade: C, source: "蒸发 Al 膜厚常见 30–100 nm；Ghatak 正文未给，只能按工艺估算"}
+    d_sc_nm: {range: [30, 100], grade: C, source: "蒸发 Al 膜厚常见 30–100 nm；一般工艺先验，非具体器件"}
     j_c_A_cm2: {range: [1.0e2, 1.0e4], grade: C, source: "半导体/TI 约瑟夫森结量级；本项目未做输运测量"}
 
   nb:
@@ -54,32 +54,47 @@ devices:
     params:
       W_um: {value: 2.9, grade: A, source: "Fig.1a 图注：junction with a width W = 2.9 μm"}
       L_j_um: {value: 0.070, grade: A, source: "Fig.1a 图注 + 正文：电极间距 70 nm（SEM）"}
-      L_s_um: {value: 0.4, grade: B, source: "Fig.1a：两组 Pt/Al/Au 电极各 400 nm 宽；按沿电流方向的延伸理解（'wide' 有歧义）"}
+      L_s_um: {value: 0.4, grade: A, source: "Fig.1a 与 Fig.3 磁通聚焦讨论：器件 1 两电极 d1 = d2 = 400 nm"}
       d_film_nm: {value: 18, grade: A, source: "正文：BiSbTeSe2 薄片厚 ~18 nm（亦写 ~20 nm 或更薄）"}
-      d_sc_nm: {value: 50, grade: C, source: "Al 电极厚度正文未给；按蒸发 Al 30–100 nm 取中值（**待核 SI**）"}
+      d_sc_nm: {value: 30, grade: A, source: "arXiv:1803.09976v2 制备方法：5 nm Pt 缓冲层上热蒸发 30 nm Al"}
       lambda_L_nm: {value: 16, grade: B, source: "Al，见 materials.al"}
       j_c_A_cm2: {value: 192, grade: B, source: "由 I_c = 0.39 μA（正文，Vg=0）与面积 W×L_j = 2.03e-13 m² 反推"}
       T_K: {value: 0.008, grade: A, source: "正文：T = 8 mK"}
     measured:
       Ic_uA: {value: 0.39, grade: A, source: "正文：Vg=0 时 I_c = 0.39 μA"}
+      lockin_nA: {value: 1.0, grade: A, source: "arXiv:1803.09976v2 测量方法：18.6 Hz、1 nA 交流电流叠加直流偏置；按峰值建模，另检验 RMS 解读"}
       Rn_ohm: {value: 186, grade: A, source: "正文：R_N^{I-V} = 186 Ω"}
       transparency: {value: 0.77, grade: A, source: "正文：OTBK 估计 T_J = 0.77"}
       Delta_ueV: {value: 160, grade: A, source: "正文：Δ_Al = 160 μeV（MAR 拟合）"}
       beta_c: {value: 1.0, grade: A, source: "正文：Stewart-McCumber βc ≈ 1，无回滞，'介于过阻尼与欠阻尼之间'（M9 2026-11-04 从 arXiv HTML 全文核对）"}
       l_phi_nm_min: {value: 840, grade: A, source: "正文：MAR 峰指数到 12 ⇒ l_φ > 12L = 840 nm"}
       xi_N_nm: {range: [76, 85], grade: A, source: "正文：ξ_N = sqrt(E_Th L²/Δ_Al)，E_Th = 187–236 μeV"}
-      dI_dB_mT: {value: 1.44, grade: B, source: "本项目 digitization（literature/ghatak2018_fig3a_ic.csv），Fig.3a Vg=40 V"}
-      geometric_expectation_mT: {value: 5.29, grade: A, source: "论文正文给出的几何预期（对应 d_eff ≈ 135 nm，**论文未写 d_eff 的组成**）；literature/README.md 有记录"}
+      dI_dB_mT: {value: 1.44, grade: A, source: "Fig.3 正文报告的器件 1 平均周期，非本项目拟合输入"}
+      geometric_expectation_mT: {value: 5.29, grade: A, source: "论文正文引用的未聚焦估计；与文中 L=70 nm、λ_Al≈50 nm 代入 (L+2λ)W 的结果不符，非本项目计算值"}
     notes: >
-      论文正文的器件 2–4 只有 SI Table S1 有尺寸，本轮无法访问；Kim/Suominen 类器件的
-      共性是 W/L_j ≫ 10，磁通聚焦不可忽略。
-      **Al 电极厚度正文仍未给出**（只写 Pt/Al/Au 与 "Pt 作缓冲、Au 防氧化"）⇒ d_sc 保持 C 级；
-      M9 于 2026-11-04 用 arXiv HTML 全文（ar5iv）核对，仍未找到该数。
+      文中另引块材 λ_Al≈50 nm，并非器件穿透深度实测；保留原 16 nm 材料先验以对照 M8。
       **场方向**：正文用 B = 60 mT 压制 Al 的超导（"slightly above the critical field of the
-      Al electrodes"）。50 nm 量级 Al 膜的面内临界场在特斯拉量级，而垂直场临界场只有几十 mT，
+      Al electrodes"）。几十 nm Al 膜的面内临界场在特斯拉量级，而垂直场临界场只有几十 mT，
       因此该器件测 Fraunhofer 用的**几乎肯定是垂直膜面场**（本项目 d_eff = L_j+λ1+λ2 的定义）
       ——这是推断，不是原文的一句话。另：βc ≈ 1 说明 V(I) 虽然无回滞（单值），但形状介于
       过阻尼与欠阻尼之间，M9 的 sqrt 律 RSJ 只是近似。
+
+  ghatak2018_dev2:
+    kind: device
+    label: "Ghatak 2018 Device 2（Fig.S3）"
+    material: al
+    reference: "S. Ghatak et al., arXiv:1803.09976v2, Table S1 / Fig.S3"
+    params:
+      W_um: {value: 2.2, grade: A, source: "Table S1，器件 2"}
+      L_j_um: {value: 0.070, grade: A, source: "Table S1，器件 2"}
+      L_s_um: {value: 0.4, grade: B, source: "制备方法：电极宽度保持在约 400 nm，非器件 2 单独测量"}
+      d_film_nm: {value: 17, grade: A, source: "Table S1，器件 2"}
+      d_sc_nm: {value: 30, grade: A, source: "制备方法：热蒸发 30 nm Al"}
+      lambda_L_nm: {value: 16, grade: B, source: "与器件 1 一致，见 materials.al，非样品实测"}
+      j_c_A_cm2: {value: 97.4, grade: B, source: "沿用 M8 面积约定，Table S1 的 0.15 μA 除以 W×L_j；仅作量级筛查"}
+      T_K: {value: 0.010, grade: A, source: "Fig.S3 图注"}
+    measured:
+      Ic_uA: {value: 0.15, grade: A, source: "Table S1，器件 2，Vg=0"}
 
   suominen2017_dev:
     kind: device

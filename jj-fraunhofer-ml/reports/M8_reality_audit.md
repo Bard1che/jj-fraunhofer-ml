@@ -1,5 +1,7 @@
 # M8 现实性审计 — 参数溯源、适用域与"理想 → 现实"的指标落差
 
+> [M15 勘误](M15_ghatak.md)：Ghatak 原文制备方法明确给出 Al 厚 30 nm。注册表已改正，沿用 16 nm 穿透深度先验时屏蔽比为 0.043，仍不在弱屏蔽域。下文 50 nm 估值和 0.026 是历史输入与结果。
+
 > 里程碑：**M8**（`PLAN_v3.md` §7.1 / §8.1）
 > 日期：2026-11-03 ｜ 状态：**完成**（验收对照见 §10）
 > 代码：`src/jjml/physics/applicability.py`、`src/jjml/data/{devices,realistic_prior,generate_reality}.py`
