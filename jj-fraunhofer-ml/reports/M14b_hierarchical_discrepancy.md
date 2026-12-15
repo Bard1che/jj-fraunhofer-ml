@@ -1,5 +1,7 @@
 # M14b 分层失配模型：共享 f(u) + 每曲线 g_c(u) + 白噪声
 
+> [M15 勘误](M15_ghatak.md)：旧版 Ghatak 场轴标定有误，且 −80 V 包含大量补值。以下四曲线结果仅复现旧输入，不再作为器件参数或训练基准。
+
 > 状态：**2026-12-02**。代码 `scripts/fit_hierarchical.py`，测试 `tests/test_hierarchical.py`
 > （M14b 时 7 项全绿；M14c 扩充到 12 项），数字 `reports/M14b_hierarchical_probe.json`（~2 min），图
 > `reports/figs/M14b_hierarchical.png`。

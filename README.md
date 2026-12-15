@@ -5,9 +5,9 @@
 **Machine-learning inversion of Fraunhofer interference in small Josephson junctions**
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-165%20passed%2C%201%20skipped-brightgreen)
+![Tests](https://img.shields.io/badge/tests-187%20passed%2C%201%20skipped-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Status](https://img.shields.io/badge/status-M14c%20done%20%C2%B7%20M11%20next-blue)
+![Status](https://img.shields.io/badge/status-M17%20bias%20profiles-blue)
 
 物理正演 · 参数可辨识性 · 测量误差模型 · 分层模型失配 · 真实数据推断
 
@@ -17,9 +17,13 @@
 >
 > 课程研究项目 · 纯仿真 + 公开文献真实曲线 · CPU-only · 中文文档
 
-![M14c 单曲线扩展与真实残差 coverage](jj-fraunhofer-ml/reports/figs/M14c_extension_coverage.png)
+![M17 展宽、耗散背景与峰位预测](jj-fraunhofer-ml/reports/figs/M17_profiles.png)
 
-*M14c：Kim Ic− 数字化缺陷点清理与单曲线拟合、Suominen 过拟合诊断，以及分层失配模型 T2 与无失配对照 T0 的合成 coverage 对比。*
+**[M17：为什么反转不等于超流重分配](jj-fraunhofer-ml/reports/M17_profiles.md)**。允许背景电阻随磁场变化，即使不让超流强弱交换，也能预测低偏压反转。但高偏压排除了一个训练最优解；直接复用较高栅压的三窗比例，又错估了 −60 V 的电阻峰位。
+
+*[M15](jj-fraunhofer-ml/reports/M15_ghatak.md)：不用作者拟合线，在 Ghatak 热图上看到相邻场窗的低阻对比度排序随栅压反转。局域通道可产生选择性相消，但尚不能可靠预测反转幅度或确定通道位置。*
+
+**[M16：开关判据与遮挡](jj-fraunhofer-ml/reports/M16_readout.md)**。在 10–20 nA 段不设开关阈值，两个场窗的增量电压差仍随栅压变号。但从图像积分反推的判据电流对遮挡敏感，不能据此认定真实临界电流消失。
 
 ---
 
@@ -44,6 +48,8 @@ $$
 当前物理模型已从 v1 演进到 v3：加入磁通聚焦参数 $\eta$、材料/温度相关的 $d_{\mathrm{eff}}(T)=L_j+\lambda_{L1}(T)+\lambda_{L2}(T)$、CPR 谐波、非对称电流剖面，以及完整的 $V(I)$ 测量模拟。v3 的磁通坐标统一为边缘相位差 $u\equiv\Delta\gamma(W/2)/\pi$；所有 B 轴换算只走 `forward_v3.flux_per_u / u_from_B / B_from_u`。
 
 ## 关键结果
+
+> **M15 勘误**：Fig.3 的 16 mT 刻度不在右框，−80 V 还有大段数字化补值。以下 M10–M14c 中 Ghatak 的绝对场参数、误差棒和模型分数仅作历史复现，不再用作器件测量结论或 M11 训练依据。
 
 - **可辨识性（M9 / M12）**：$\eta\cdot d_{\mathrm{eff}}$ 在单曲线上**严格简并**（只依赖乘积）；13 个参数旋钮只有 4 条清晰通道（1% 统计噪声下有效秩 6；3% 模型误差下只剩 3 条），`c2` 在矩形结上结构性为零。结论是"**加参数必须加通道**"，不能靠多拟合参数改善。
 - **现实性审计（M8）**：参数逐项溯源（grade/source）、$\Lambda/\ell/\lambda_J$ 适用域判据与 8 层现实性 holdout；实测 Al 器件的 $\Lambda/\min(L_s,W)\approx 0.03$，与 Clem 弱屏蔽条件差约两个数量级。先验中 65% 的样本超过自场阈值，L4 自场只标记、未求解。
@@ -77,7 +83,7 @@ $$
     │   ├── models/               # 1D-CNN、可微正演；npe.py 为 M11 占位（尚未实现）
     │   └── baselines/            # 参数拟合 / 相位恢复 / 零点间距
     ├── scripts/                  # 每里程碑的生成、拟合、审计与绘图脚本
-    ├── tests/                    # 14 个测试文件；165 passed, 1 skipped
+    ├── tests/                    # 16 个测试文件；187 passed, 1 skipped
     ├── configs/                  # 器件参数出处、数据集与拟合配置
     ├── reports/                  # 中文报告、图表（reports/figs/）与数字 JSON
     ├── literature/               # Ghatak 2018 数字化曲线
@@ -96,7 +102,10 @@ cd ml-physics\jj-fraunhofer-ml
 
 python -m venv .venv
 & .\.venv\Scripts\python -m pip install -e ".[dev,ml]"
-& .\.venv\Scripts\python -m pytest -q     # 期望：165 passed, 1 skipped（skip = L4 自场占位）
+& .\.venv\Scripts\python -m pytest -q     # 期望：187 passed, 1 skipped（skip = L4 自场占位）
+& .\.venv\Scripts\python scripts\fit_ghatak_readout.py   # M17：从已入库偏压剖面比较展宽、背景与比例
+& .\.venv\Scripts\python scripts\make_figs_m17.py
+& .\.venv\Scripts\python scripts\analyze_ghatak_lobes.py  # M15：从已入库对比度重做留出预测
 ```
 
 > `.[ml]` 安装 torch（CNN / 训练也需要）；`tests/test_models.py` 依赖 torch，所以**完整测试请用 `.[dev,ml]`**。只装 `.[dev]` 时不含 torch，模型测试会在收集阶段失败。
@@ -141,7 +150,10 @@ macOS / Linux 把虚拟环境激活方式换成 `source .venv/bin/activate`，�
 | [`jj-fraunhofer-ml/reports/M12_parameter_channels.md`](jj-fraunhofer-ml/reports/M12_parameter_channels.md) | 参数 → 通道 → 秩贡献 → 可辨识性判据 |
 | [`jj-fraunhofer-ml/reports/M14b_hierarchical_discrepancy.md`](jj-fraunhofer-ml/reports/M14b_hierarchical_discrepancy.md) | 分层失配模型与 Ghatak 4 条主结果 |
 | [`jj-fraunhofer-ml/reports/M14c_single_curve_and_coverage.md`](jj-fraunhofer-ml/reports/M14c_single_curve_and_coverage.md) | 单曲线扩展、Kim 数据清理、真实残差 coverage |
-| [`jj-fraunhofer-ml/reports/M11_plan.md`](jj-fraunhofer-ml/reports/M11_plan.md) | 下一步 M11：NPE / SBC 的接口、目标向量与验收协议 |
+| [`jj-fraunhofer-ml/reports/M15_ghatak.md`](jj-fraunhofer-ml/reports/M15_ghatak.md) | 栅压与选择性缺瓣：刻度勘误、两器件热图、全场块留出 |
+| [`jj-fraunhofer-ml/reports/M16_readout.md`](jj-fraunhofer-ml/reports/M16_readout.md) | 交点与增量电压的允许范围、RSJ 相容性和独立实验预测 |
+| [`jj-fraunhofer-ml/reports/M17_profiles.md`](jj-fraunhofer-ml/reports/M17_profiles.md) | 热相位扩散、偏流涨落、耗散背景与偏压预测 |
+| [`jj-fraunhofer-ml/reports/M11_plan.md`](jj-fraunhofer-ml/reports/M11_plan.md) | 暂缓的 M11：NPE / SBC 的原设计 |
 | [`jj-fraunhofer-ml/AGENTS.md`](jj-fraunhofer-ml/AGENTS.md) | 代码约定、20 条项目不变量、测试/数据规范 |
 | [`HANDOVER.md`](HANDOVER.md) | 完整交接（§2 已到 M14c；其余多为 M9 快照，最新状态以 START_HERE 与 reports 为准） |
 | [`PLAN_v3.md`](PLAN_v3.md) | M8+ 物理现实化方案（当前权威方案） |
@@ -149,13 +161,7 @@ macOS / Linux 把虚拟环境激活方式换成 `source .venv/bin/activate`，�
 
 ## 当前状态与下一步
 
-**已完成**：M0–M14c（物理正演 v1/v2/v3、模拟数据集、基线、CNN 三任务、鲁棒性/歧义审计、Clem 屏蔽、现实性审计、真实数据拟合、参数通道、相关噪声负结果、失配诊断、分层失配与 coverage）。测试 **165 passed, 1 skipped**。
-
-**下一步：M11 — NPE / SBC 后验推断**（入口 [`reports/M11_plan.md`](jj-fraunhofer-ml/reports/M11_plan.md)）：
-
-1. **M11a 接口对拍**：实现 `src/jjml/models/npe.py` 的 simulator / compress / posterior，小规模与 `BlockData.nll` 的 Laplace 后验对拍（均值差 < 0.2σ）。
-2. **M11b SBC**：生成器必须把**超参/失配模型不确定性**抽进去（M14c 的 2σ 不足部分源于此，另有 $\theta$–失配残余简并）；目标向量用 $(\ln\theta, a_{2,c}, |b_{1,c}|)$，$b_1$ 只学绝对值（符号不可辨识）。
-3. **M11c 真数据后验**：在 Ghatak 4 条曲线上跑 NPE，与 M14b 的 $532.3\pm4.4$ nm 对拍；误差棒按 M14c 的覆盖率膨胀 1.5–1.6×。
+**当前主线：选择性缺瓣的物理机制。** 下一步用双向输运核对低偏压反转、B/C 峰距和 A 窗高偏压，独立限制背景与展宽，再做空间解释。暂缓 M11。
 
 另有一个可选的物理缺口：**L4 自场（sine-Gordon）**——先验中 65% 的样本超阈值，是当前最大的物理未建模项。
 

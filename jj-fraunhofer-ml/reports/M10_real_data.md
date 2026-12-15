@@ -1,5 +1,7 @@
 # M10 真实数据：数字化、绝对 B 轴拟合、模型比较
 
+> [M15 勘误](M15_ghatak.md)：Ghatak Fig.3 的右框不是 16 mT。原 CSV 与以下拟合仅保留作历史复现，不用于新的器件参数推断。M2 另有参数单位问题，见 [M14d §4](M14d_ghatak_lobes.md)。
+
 > 状态：**已完成 2026-11-18**；**2026-11-25 按 M12 修正似然后全部数字重算**（见 §2.1）。
 > 验收对照 `PLAN_v3.md` §8.3 见 §7。
 > 代码：`scripts/digitize_real_data.py`（取数）、`scripts/fit_real_data.py`（拟合）。

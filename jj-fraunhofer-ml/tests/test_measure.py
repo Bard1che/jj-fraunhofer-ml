@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from jjml.data import measure as ms
+from jjml.data.phase_diffusion import lockin_response, thermal_current
 from jjml.physics import forward_v3 as f3, profiles
 
 V_PROD = np.linspace(-0.5, 0.5, 64)
@@ -64,6 +65,62 @@ def test_i_noise_frac_from_device() -> None:
         ms.i_noise_frac_from_device(2e-6, 0.0, 1e-6)
     with pytest.raises(ValueError):
         ms.i_noise_frac_from_device(-1e-6, 186.0, 1e-6)
+
+
+def test_thermal_zero_bias_and_ohmic_limits():
+    # Ambegaokar–Halperin：R(0)/Rn = 1/I0(Ic/It)^2。
+    assert thermal_current(.008) == pytest.approx(.335612e-9, rel=1e-6)
+    j = np.array([0., 1., 3., 8.])
+    r = lockin_response([-1e-5, 1e-5], j, 1., 0., "thermal")
+    np.testing.assert_allclose(r[:, 0], 1 / np.i0(j)**2, rtol=1e-8)
+    for model in ("thermal", "gaussian"):
+        out = lockin_response([-8., -2., 0., 2., 8.], j, .5, 1., model)
+        np.testing.assert_allclose(out[0], 1., atol=1e-9)
+        np.testing.assert_allclose(out, out[:, ::-1], atol=1e-10)
+
+
+def test_cold_and_low_temperature_rsj_away_from_threshold():
+    edges = np.array([0., 2., 4., 150., 180., 210.])
+    cold = np.diff(ms.rsj_voltage(edges, 120.)) / np.diff(edges)
+    np.testing.assert_allclose(lockin_response(edges, [120.], 0., 0., "thermal")[0], cold)
+    low = lockin_response(edges, [120.], thermal_current(.008) * 1e9, 0., "thermal")
+    np.testing.assert_allclose(low[0], cold, atol=2e-4)
+    with pytest.raises(ValueError, match="递增"):
+        lockin_response([0., 1., .5], [1.], 1., 0., "thermal")
+
+
+def test_thermal_large_barrier_is_stable_at_domain_boundary():
+    noise = thermal_current(.008) * 1e9
+    j = 500 * noise
+    r = lockin_response([0., j, 900 * noise], [j], noise, 0., "thermal")
+    assert np.all(np.isfinite(r)) and 0 < r[0, 0] < 0.2 < r[0, 1]
+    with pytest.raises(ValueError, match="求积"):
+        lockin_response([0., j], [501 * noise], noise, 0., "thermal")
+
+
+def test_lockin_matches_direct_first_harmonic():
+    # 直接对余弦调制电压取一阶傅里叶系数，再沿偏压箱平均。
+    phase = 2 * np.pi * np.arange(4096) / 4096
+    nodes, weights = np.polynomial.legendre.leggauss(16)
+    v = ms.rsj_voltage(4 + nodes[:, None] / 2 + .7 * np.cos(phase), 2.)
+    expected = weights @ np.mean(v * np.cos(phase), axis=1) / .7
+    result = lockin_response([3.5, 4.5], [2.], 0., .7, "thermal")
+    assert result.item() == pytest.approx(expected, rel=1e-10)
+
+
+def test_gaussian_response_includes_negative_bias_tail():
+    from scipy.integrate import quad
+
+    def mean_voltage(i):
+        def integrand(z):
+            bias = i + 3 * z
+            v = np.sign(bias) * ms.rsj_voltage(abs(bias), 2.)
+            return v * np.exp(-.5 * z**2) / np.sqrt(2 * np.pi)
+
+        return quad(integrand, -10, 10, points=[(-2 - i) / 3, (2 - i) / 3])[0]
+
+    result = lockin_response([1., 3.], [2.], 3., 0., "gaussian")
+    assert result.item() == pytest.approx((mean_voltage(3) - mean_voltage(1)) / 2, abs=1e-9)
 
 
 def test_voltage_criterion_is_hypot() -> None:

@@ -1,7 +1,7 @@
 # START HERE — 冷启动只读这一页
 
 > **仓库**：本目录为仓库根；`jj-fraunhofer-ml/` 为代码、测试与报告子目录，根目录放方案与交接文档。
-> **最后整理**：2026-12-02（M14c 完成后；2026-12-15 做 GitHub 仓库整理）。
+> **最后整理**：2026-12-15（M17 偏压剖面；M11 暂缓）。
 > 本页与事实冲突时，**以 `python scripts/project_status.py` 的输出为准**——那是观察值，本页是索引。
 >
 > **GitHub 仓库说明（2026-12-15）**：仓库根对应原 `ML Physics/` 外层。本机 `presentation/`、`attic/`、`Plan.docx` 未纳入仓库；`data/real/`（真实曲线小数据）已入库，其余生成数据与训练产物仍不入库。
@@ -20,7 +20,7 @@ cd jj-fraunhofer-ml
 
 # 2) 确认能跑（完整测试需已安装 .[dev,ml]，见根 README）
 & .\.venv\Scripts\python -m pytest -q
-#    期望：165 passed, 1 skipped   （skip 是 L4 自场占位）
+#    期望：187 passed, 1 skipped   （skip 是 L4 自场占位）
 
 # 3) 按 §3 的表读 1–3 个文件，开工
 ```
@@ -57,24 +57,15 @@ cd jj-fraunhofer-ml
 | **M12 参数通道** | ✅ 2026-11-25 | 13 个旋钮 → 4 条通道（3 % 误差下 3 条）；**M10 似然 bug 已修**、数字重算 |
 | **M13 相关噪声** | ✅ 2026-12-02（负结果） | 相关似然；合成 coverage 42→83 %，但真实残差非平稳（χ²_Q/dof 0.79–2.5）⇒ 不采用其 ℓ |
 | **M14 失配诊断** | ✅ 2026-12-02 | **残差是器件级模型失配**：跨栅压相关 0.34–0.80、留一 R² 0.28–0.70；不是标定/谐波 |
-| **M14b 分层失配模型** | ✅ 2026-12-02 | `f(u)共享 + g_c(u)每曲线 + 白噪声`；Ghatak 4 条：χ²_Q/dof **6.01→2.28→1.00**、θ=**532.3±4.4 nm**、ΔBIC(T2−T1)=−610 |
-| **M14c 单曲线 + coverage** | ✅ 2026-12-02 | Suominen/Kim 单曲线：θ 与 M10 相容但**不可辨识**（Suominen χ²/dof=0.37、jitter 撞界；Kim χ²/dof=1.00 但 ρ₁=−0.31、ΔBIC 偏 T0）；Kim Ic− 清理 6 个数字化缺陷点；真实残差 coverage：T2 1σ=**67 %** ✓ / 2σ=75 % ✗（mean z=−1.00、rms z=1.62；误差棒需膨胀 1.5–1.6×） |
-| **M11 后验推断** | 🔲 **下一步** | NPE / SBC；入口 **`reports/M11_plan.md`**（含生成器/目标向量/SBC 协议/验收） |
+| M14b/c | ✅ | 分层失配、单曲线与覆盖率；旧 Ghatak 数字只作历史复现 |
+| M14d–16 | ✅ | 重标热图；10–20 nA 段电压差反转，判据电流受遮挡影响 |
+| M17 | ✅ | 变背景能模拟反转，但不能仅凭此确定超流通道 |
+| M11 | 暂缓 | 旧四曲线不再适合作训练基准 |
 
-### 下一步：M11（入口 `reports/M11_plan.md`）
+### 下一步：区分超流重分配、空间相位和读出展宽
 
-1. **M11a 接口对拍**：`src/jjml/models/npe.py` 的 simulator/compress/posterior；小规模与
-   `BlockData.nll` 的 Laplace 后验对拍（均值差 <0.2σ）。
-2. **M11b SBC**：生成器必须把**超参不确定性**抽进去（M14c 的 2σ 不足就是这个原因）；
-   目标向量 `(ln θ, a2_c, |b1_c|)`，b1 只学绝对值（符号不可辨识）。
-3. **M11c 真数据后验**：Ghatak 4 条上跑 NPE，与 M14b 的 532.3±4.4 nm 对拍；
-   误差棒按 M14c 的覆盖率膨胀 ~1.5–1.6×。
-
-**M10/M12/M14 关键点**：θ=η·d_eff 是器件级、跨栅压一致（Ghatak 528–539 nm，η=5.2）；
-η 随 W/d_eff 单调上升（1.0→2.7→5.2）。**失配必须建模、且只有多曲线共享才有可辨识性**
-（M14b/M14c）。
-
-**可选的 M9 缺口**：L4 自场（sine-Gordon）——先验里 65 % 的样本超阈值，是最大的物理缺口。
+见 [M17](jj-fraunhofer-ml/reports/M17_profiles.md) §5。优先核对 B/C 峰距与 A 窗高偏压。
+旧 Fig.3 把右框误当成 16 mT，−80 V 含大段补值；不沿用 M14b 的 θ 作真值。
 
 ---
 
@@ -82,9 +73,11 @@ cd jj-fraunhofer-ml
 
 | 我要… | 先读（只读这些） | 再动 |
 |---|---|---|
+| 栅压与缺瓣 | `reports/M15_ghatak.md` | `scripts/analyze_ghatak_lobes.py`；重取颜色用 `scripts/ghatak_contrast.py` |
+| 多判据 | `reports/M16_readout.md` | `scripts/ghatak_readout.py`（需 Fig.3） |
+| 偏压剖面 | `reports/M17_profiles.md` | `scripts/fit_ghatak_readout.py`、`scripts/make_figs_m17.py` |
 | **M14b/c 已完成：理解/扩展分层失配模型** | `M14b_hierarchical_discrepancy.md` §0+§2+§3（两个前提）；`M14c_single_curve_and_coverage.md` §0+§3（Kim 清理）+§4（coverage） | `scripts/fit_hierarchical.py`（`--block`、单曲线自动 T2→T1）、`scripts/coverage_hierarchical.py`；测试 `tests/test_hierarchical.py` |
 | **处理/讨论残差相关性** | `reports/M13_correlated_noise.md` §0 + §5（负结果，别照搬它的 ℓ）→ `M14_discrepancy_diagnosis.md`（为什么失败）→ `M14b` §3（正确的做法） | `fit_real_data.py --corr --kernel exp` |
-| **做 M11：后验推断** | **`reports/M11_plan.md`**（目标/生成器/压缩/SBC 协议/验收） | `src/jjml/models/npe.py`（空）、`data/v3/`；似然/生成器复用 `scripts/fit_hierarchical.py` |
 | **回应"参数再加点" / 讲可辨识性** | `reports/M12_parameter_channels.md`（§0 结论 + §2 四列表 + §4 该加什么） | `scripts/audit_param_rank.py`（`param_channels` / `rank_table` / `residual_structure`） |
 | **复现/扩展 M10 真实数据拟合** | `reports/M10_real_data.md` §1（数字化）与 §2（拟合设置，含 2.1 似然修正） | 跑 `scripts/digitize_real_data.py` + `scripts/fit_real_data.py`；`data/real/` 自带 `curve.json` 元数据 |
 | 改正演物理 / 加 L4 自场 | `src/jjml/physics/forward_v3.py` 的**模块 docstring**（全部公式与约定）+ M9 报告 §2–§3（极限表） | 加函数 → 加进 `tests/test_forward_v3.py` 极限表 → 同步报告 §3 |
@@ -129,10 +122,10 @@ cd jj-fraunhofer-ml
 | `src/jjml/baselines/` | 经典基线（M3） | 需要时再读 |
 | `configs/` | 优先 `devices.yaml`（参数出处）与 `dataset_v3.yaml`（当前先验） | 其余按名找 |
 | `scripts/` | 每里程碑一对"生成/审计"；`project_status.py` 看现状；M14b/c = `fit_hierarchical.py` / `coverage_hierarchical.py` | 先 `--help` |
-| `tests/` | 14 个文件、157 个 `def test_`（参数化后 166 项，165 passed + 1 skipped）；主线 `test_forward_v3 / test_measure / test_generate_v3 / test_fit_real_data / test_hierarchical` | 改哪读哪 |
+| `tests/` | 物理、模型、测量与真实数据诊断 | 改哪读哪 |
 | `data/` | 21 个 HDF5（约 217 MB）+ **`real/`（M10 的 7 条真实曲线，小、可读）** | HDF5 **别读** |
 | `runs/` | 22 个训练目录 | **别重训**，读 `metrics.json` |
-| `reports/` | 18 个 `.md` + 37 张图；清单见 **`reports/INDEX.md`** | 按需读一节 |
+| `reports/` | 清单见 **`reports/INDEX.md`** | 按需读一节 |
 | `literature/` | Ghatak 2018 数字化 CSV；真实曲线元数据在 `data/real/*/curve.json` | 做 M10/M11 时读 |
 | **仓库根** | `START_HERE.md` / `HANDOVER.md` / `PLAN_v2.md`(历史) / `PLAN_v3.md`(M8+ 权威) / `presentation/`（本机，未入库；勿覆盖用户副本）/ `attic/`（未入库） | 按 §7 |
 
@@ -142,7 +135,8 @@ cd jj-fraunhofer-ml
 
 ```powershell
 & .\.venv\Scripts\python scripts\project_status.py --brief|--check   # 现状 / 自检（1 s）
-& .\.venv\Scripts\python -m pytest -q                                 # 165 passed, 1 skipped（需 .[dev,ml]）
+& .\.venv\Scripts\python -m pytest -q                                 # 需 .[dev,ml]
+& .\.venv\Scripts\python scripts\analyze_ghatak_lobes.py              # M15，无需 PDF
 & .\.venv\Scripts\python scripts\audit_discrepancy.py                 # M14 残差诊断（~20 s）
 & .\.venv\Scripts\python scripts\fit_hierarchical.py                  # M14b 主结果（~2 min，出 JSON+图）
 & .\.venv\Scripts\python scripts\fit_hierarchical.py --block suominen2017 --out reports\M14c_suominen.json --fig reports\figs\M14c_suominen.png
