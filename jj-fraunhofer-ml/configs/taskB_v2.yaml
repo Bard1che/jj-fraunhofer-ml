@@ -1,0 +1,28 @@
+# T-B（v2 重训对照）：与 taskB.yaml 完全同架构/同超参（含动态噪声增强），只换数据集。
+task: B
+dataset: data/v2/dataset.h5
+
+model:
+  name: cnn1d_classifier
+  in_channels: 2
+  num_classes: 4
+  channels: [32, 64, 128, 128]
+  dropout: 0.1
+  kernel_size: 15
+
+training:
+  epochs: 200
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 35
+  seed: 0
+
+augmentation:
+  enabled: true
+  sigma_mult_range: [0.005, 0.05]
+  offset_frac: 0.02
+  B_scale_range: [0.98, 1.02]
+  B_offset_range: [-0.05, 0.05]
+
+output: runs/taskB_v2/

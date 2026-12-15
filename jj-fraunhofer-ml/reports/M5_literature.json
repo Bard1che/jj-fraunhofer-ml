@@ -1,0 +1,13 @@
+{
+  "source": "Ghatak et al., Nano Lett. 2018, Fig.3(a,f) (arXiv:1803.09976)",
+  "device": "BiSbTeSe2 JJ, Vg=40V, W=2.9 um",
+  "B0_mT": 1.44,
+  "n_digitized_points_ic": 467,
+  "n_digitized_points_j": 301,
+  "corr_direct": 0.5222775831367469,
+  "corr_mirror": 0.5302021162489098,
+  "rmse_direct": 0.18606244510838793,
+  "rmse_mirror": 0.1853720738786873,
+  "forward_curve_rmse_first8_periods": 0.05637186380796602,
+  "caveats": "3D TI flake, flux focusing; ideal planar model with mirror-symmetric prior"
+}

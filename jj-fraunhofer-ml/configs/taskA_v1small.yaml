@@ -1,0 +1,27 @@
+# T-A（数据量匹配对照）：与 taskA_v2.yaml 同架构、同超参、同样 700 个训练样本，
+# 但数据是 v1 物理（data/v1_1_small，与 v2 数据集共用同一批剖面/几何参数）。
+# 目的：把"v2 更难学"与"v2 只是样本少"区分开。
+task: A
+dataset: data/v1_1_small/dataset.h5
+
+model:
+  name: cnn1d_inverter
+  in_channels: 7
+  out_dim: 64
+  channels: [32, 64, 96]
+  dropout: 0.1
+
+training:
+  epochs: 120
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 25
+  seed: 0
+
+loss:
+  mse_weight: 1.0
+  forward_weight: 0.1
+
+output: runs/taskA_v1small/
+

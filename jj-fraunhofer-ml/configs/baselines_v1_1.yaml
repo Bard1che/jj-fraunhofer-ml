@@ -1,0 +1,14 @@
+# v1.1（镜像对称先验）上的基线评估，用于 M4 对比。
+dataset: data/v1_1/dataset.h5
+n_per_shape: 15
+seed: 0
+
+param_fit:
+  n_restarts: 3
+
+hio:
+  n_iter: 2000
+  n_er: 300
+  n_restarts: 6
+
+figure: reports/figs/M3_baselines_v1_1.png

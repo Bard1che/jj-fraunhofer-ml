@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+pip-build-env-*/
+pip-build-tracker-*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local DSH sandbox helper
+_sandbox_pytest_runner.py
+
+# Temporary / test artifacts
+.tmp/
+.tmp_*/
+pytest-of-*/
+torchinductor_*/
+*.tmp
+
+# Generated datasets, checkpoints and training runs (data/real is tracked)
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+runs/
+
+# Local-only material intentionally excluded from this repository
+presentation/
+attic/
+Plan.docx
+_render*/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

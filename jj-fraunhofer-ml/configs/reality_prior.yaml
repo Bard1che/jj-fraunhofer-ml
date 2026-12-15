@@ -1,0 +1,94 @@
+# 现实性 holdout 配置（M8，PLAN_v3 §8.1 第 4 条）
+#
+# 设计：把"理想模型 → 现实器件"的落差**归因到单独的假设**上。
+# 每一层只改一件事，最后再叠满。T0 是控制组，必须复现 M4 的 headline（4.25% / 91.1%）。
+#
+#   T0_ideal        4 类理想形状 + W~U[0.5,10] + 镜像对称剖面 + 乐观噪声 + v1   ← 训练分布
+#   T1_geometry     现实几何（矩形/圆角矩形、W log-U[0.5,20]），其余同 T0
+#   T2_mild         剖面对称性放开到 PLAN_v3 §3.2 的有界线性族（Σ|a|+|b|≤0.4，K≤3）
+#   T3_strong       剖面换成 v1.0 数据集那一族（非对称 exp-Fourier + GMM 凸起，幅度大得多）
+#   T4_measure      噪声换成测量代理（V(I) 电压判据 + 异方差 + per-cooldown 系统标定）
+#   T5_real_mild    T1 + T2 + T4（温和的"现实"）
+#   T6_real_strong  T1 + T3 + T4（最坏的"现实"）
+#   T7_real_mild_v2 T5 的物理换成 v2（Clem，λ 用现实几何的 L_s/W），用来重评 v2 模型
+#
+# 说明：几何对 v1 的归一化曲线**没有影响**（曲线只取决于 ρ），所以 T1 只影响
+# T-B 的类别先验与 T-C 的 B 轴；但它对 v2 的 λ 有影响。这一点写进报告 §5。
+
+forward_config: configs/forward_v1.yaml
+version: "0.9-reality"
+seed: 2026
+n_samples: 1000
+output_dir: data/reality
+
+grid:
+  u_min: -8.0
+  u_max: 8.0
+  n_points: 257
+
+rho_grid:
+  n_points: 64
+
+tiers:
+  T0_ideal:        {geometry: ideal,     profile: mirror,      noise: ideal, forward: v1}
+  T1_geometry:     {geometry: realistic, profile: mirror,      noise: ideal, forward: v1}
+  T2_mild:         {geometry: ideal,     profile: asym_mild,   noise: ideal, forward: v1}
+  T3_strong:       {geometry: ideal,     profile: asym_strong, noise: ideal, forward: v1}
+  T4_measure:      {geometry: ideal,     profile: mirror,      noise: proxy, forward: v1}
+  T5_real_mild:    {geometry: realistic, profile: asym_mild,   noise: proxy, forward: v1}
+  T6_real_strong:  {geometry: realistic, profile: asym_strong, noise: proxy, forward: v1}
+  T7_real_mild_v2: {geometry: realistic, profile: asym_mild,   noise: proxy, forward: v2}
+
+geometry:
+  ideal:
+    # 与 configs/dataset_v1_1.yaml 完全一致（控制组）
+    W_um: {dist: uniform, lo: 0.5, hi: 10.0}
+    shapes: {rect: 0.25, ellipse: 0.25, diamond: 0.25, trapezoid: 0.25}
+    L_j_um: {dist: log_uniform, lo: 0.07, hi: 1.0}   # 只用于记录 d_eff 出处
+    L_s_over_W: {dist: log_uniform, lo: 0.1, hi: 2.0}
+
+  realistic:
+    # W：器件库量级 0.5–20 μm，log-U（小结更多、量级跨度大）
+    W_um: {dist: log_uniform, lo: 0.5, hi: 20.0}
+    # 形状：真实器件基本是矩形/圆角矩形；diamond/trapezoid 是训练集人造类
+    shapes: {rect: 0.75, rounded_rect: 0.25}
+    # 结长：Ghatak 70 nm – AlOx 1 μm
+    L_j_um: {dist: log_uniform, lo: 0.07, hi: 1.0}
+    # 电极/条带长与宽之比：400 nm/2.9 μm ≈ 0.14（Ghatak）到 10 μm/1.5 μm ≈ 6.7（Suominen）
+    L_s_over_W: {dist: log_uniform, lo: 0.1, hi: 10.0}
+    # 圆角半径：光刻/刻蚀给出的实际量级 5–50 nm，再受 r ≤ min(L_j/2, W/2) 约束
+    # （r > L_j/2 会让边际剖面在角上变负；r > W/2 无物理意义）
+    corner_radius_nm: {dist: log_uniform, lo: 5.0, hi: 50.0}
+
+profile:
+  mirror:
+    symmetry: mirror
+    family: legacy            # 复用 data.sampling 的 Fourier/GMM 采样器
+  asym_mild:
+    symmetry: none
+    family: linear            # PLAN_v3 §3.2：1 + Σ[a_k cos(kπv) + b_k sin(kπv)]
+    k_max: 3
+    coeff_bound: 0.4
+  asym_strong:
+    symmetry: none
+    family: legacy
+    randomize_family_mix: true
+
+noise:
+  ideal:
+    # 与 configs/dataset_v1_1.yaml 完全一致
+    enabled: true
+    sigma_mult_range: [0.005, 0.05]
+    offset_frac: 0.02
+    B_scale_range: [0.98, 1.02]
+    B_offset_range: [-0.05, 0.05]
+    asym_frac: 0.0
+  proxy:
+    # 测量代理（M9 会用完整 V(I) 模拟器替换）：RSJ + 电压判据 + 绝对噪声 + 系统标定
+    # I_n = V_c/R_n 折算成 I_c0 的比例：近节点 I_meas = sqrt(I_c^2 + I_n^2) → 相对偏差 ~I_n^2/2I_c
+    I_noise_frac: [0.005, 0.02]
+    sigma_abs_range: [0.005, 0.02]
+    # 一次 cooldown 内系统误差：α、β 块内共享（PLAN_v3 §3.7 "B 标定是系统性的"）
+    B_scale_range: [0.99, 1.01]
+    B_offset_frac_of_period: 0.02
+    cooldown_size: 100

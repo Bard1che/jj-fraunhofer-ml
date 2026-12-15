@@ -1,0 +1,1265 @@
+{
+  "parameter_provenance": {
+    "n_rows": 16,
+    "markdown": "reports\\M8_parameter_provenance.md"
+  },
+  "devices": {
+    "rows": [
+      {
+        "id": "ghatak2018_dev1",
+        "label": "Ghatak 2018 Device 1（Al/Pt/BiSbTeSe2，Vg=0）",
+        "kind": "device",
+        "material": "al",
+        "reference": "S. Ghatak et al., Nano Lett. 2018, arXiv:1803.09976",
+        "grades": {
+          "W": "A",
+          "L_j": "A",
+          "L_s": "B",
+          "d_sc": "C",
+          "lambda_L": "B",
+          "j_c": "B"
+        },
+        "status": "ok",
+        "W_um": 2.9,
+        "L_j_um": 0.07,
+        "L_s_um": 0.39999999999999997,
+        "L_char_um": 0.39999999999999997,
+        "lambda_clem": 0.13793103448275862,
+        "d_sc_nm": 50.00000000000001,
+        "lambda_L_nm": 16.0,
+        "d_eff_nm": 102.0,
+        "d_eff_source": "L_j+2λ_L",
+        "j_c_span_A_cm2": [
+          192.0,
+          192.0
+        ],
+        "pearl_nm": 10.24,
+        "clem_span_um": [
+          266412.57342147187,
+          266412.57342147187
+        ],
+        "lambdaJ_span_um": [
+          36.56893002340648,
+          36.56893002340648
+        ],
+        "fraunhofer_period_mT": 6.990648573360381,
+        "ratio_pearl": 0.0256,
+        "ratio_self_field_span": [
+          0.07930229290667822,
+          0.07930229290667822
+        ],
+        "ratio_order_parameter_span": [
+          1.0885372123229791e-05,
+          1.0885372123229791e-05
+        ],
+        "screening": "strong",
+        "self_field": "negligible",
+        "order_parameter": "ok",
+        "grade_overall": "C",
+        "flux_focusing_gu": 19.005821044166282,
+        "measured_dI_dB_mT": 1.44,
+        "measured_over_expected": 0.20598947077492652
+      },
+      {
+        "id": "suominen2017_dev",
+        "label": "Suominen 2017（Al/InAs 2DEG，Vg=0）",
+        "kind": "device",
+        "material": "al",
+        "reference": "H. J. Suominen et al., PRB 95, 035307 (2017), arXiv:1611.00190",
+        "grades": {
+          "W": "A",
+          "L_j": "A",
+          "L_s": "B",
+          "d_sc": "A",
+          "lambda_L": "A",
+          "j_c": "n/a"
+        },
+        "status": "ok",
+        "W_um": 1.5,
+        "L_j_um": 0.44999999999999996,
+        "L_s_um": 10.0,
+        "L_char_um": 1.5,
+        "lambda_clem": 6.666666666666666,
+        "d_sc_nm": 10.0,
+        "lambda_L_nm": 16.0,
+        "d_eff_nm": 482.0,
+        "d_eff_source": "L_j+2λ_L",
+        "j_c_span_A_cm2": [
+          100.0,
+          10000.0
+        ],
+        "pearl_nm": 51.2,
+        "clem_span_um": [
+          511512.1409692259,
+          5115.1214096922595
+        ],
+        "lambdaJ_span_um": [
+          23.30984762318864,
+          2.330984762318864
+        ],
+        "fraunhofer_period_mT": 2.860074478561549,
+        "ratio_pearl": 0.034133333333333335,
+        "ratio_self_field_span": [
+          0.06435048500736658,
+          0.6435048500736658
+        ],
+        "ratio_order_parameter_span": [
+          2.932481714232164e-06,
+          0.0002932481714232164
+        ],
+        "screening": "strong",
+        "self_field": "significant",
+        "order_parameter": "ok",
+        "grade_overall": "n/a",
+        "flux_focusing_gu": 3.5421952306087032
+      },
+      {
+        "id": "kim2025_nanoribbon",
+        "label": "Kim 2025（NbTi/Cd3As2 纳米带）",
+        "kind": "device",
+        "material": "nbti",
+        "reference": "R.-H. Kim et al., arXiv:2510.03736 (2025)",
+        "grades": {
+          "W": "n/a",
+          "L_j": "n/a",
+          "L_s": "n/a",
+          "d_sc": "n/a",
+          "lambda_L": "C",
+          "j_c": "n/a"
+        },
+        "status": "incomplete",
+        "missing": [
+          "W_um",
+          "L_j_um 或 d_eff_nm"
+        ],
+        "W_um": null,
+        "L_j_um": null,
+        "lambda_L_nm": 100.0,
+        "j_c_span_A_cm2": [
+          100.0,
+          10000.0
+        ]
+      },
+      {
+        "id": "nb_alox_nb_archetype",
+        "label": "Nb/AlOx/Nb 工艺代表值（非具体器件）",
+        "kind": "archetype",
+        "material": "nb",
+        "reference": "PLAN_v3 §3.3 表；工艺量级",
+        "grades": {
+          "W": "C",
+          "L_j": "C",
+          "L_s": "C",
+          "d_sc": "C",
+          "lambda_L": "B",
+          "j_c": "C"
+        },
+        "status": "ok",
+        "W_um": 2.0,
+        "L_j_um": 0.19999999999999998,
+        "L_s_um": 10.0,
+        "L_char_um": 2.0,
+        "lambda_clem": 5.0,
+        "d_sc_nm": 100.00000000000001,
+        "lambda_L_nm": 39.0,
+        "d_eff_nm": 278.0,
+        "d_eff_source": "L_j+2λ_L",
+        "j_c_span_A_cm2": [
+          100000.0,
+          100000.0
+        ],
+        "pearl_nm": 30.420000000000005,
+        "clem_span_um": [
+          86.09277323347916,
+          86.09277323347916
+        ],
+        "lambdaJ_span_um": [
+          0.9706006005632936,
+          0.9706006005632936
+        ],
+        "fraunhofer_period_mT": 3.7191256258992804,
+        "ratio_pearl": 0.015210000000000003,
+        "ratio_self_field_span": [
+          2.060579808872247,
+          2.060579808872247
+        ],
+        "ratio_order_parameter_span": [
+          0.02323075357993293,
+          0.02323075357993293
+        ],
+        "screening": "strong",
+        "self_field": "significant",
+        "order_parameter": "ok",
+        "grade_overall": "C",
+        "flux_focusing_gu": 7.368062997280773
+      },
+      {
+        "id": "nbn_archetype",
+        "label": "NbN 超薄薄膜代表值（非具体器件）",
+        "kind": "archetype",
+        "material": "nbn",
+        "reference": "PLAN_v3 §3.3 表",
+        "grades": {
+          "W": "C",
+          "L_j": "C",
+          "L_s": "C",
+          "d_sc": "C",
+          "lambda_L": "B",
+          "j_c": "C"
+        },
+        "status": "ok",
+        "W_um": 2.0,
+        "L_j_um": 0.09999999999999999,
+        "L_s_um": 10.0,
+        "L_char_um": 2.0,
+        "lambda_clem": 5.0,
+        "d_sc_nm": 10.0,
+        "lambda_L_nm": 200.0,
+        "d_eff_nm": 500.0,
+        "d_eff_source": "L_j+2λ_L",
+        "j_c_span_A_cm2": [
+          100000.0,
+          100000.0
+        ],
+        "pearl_nm": 8000.000000000001,
+        "clem_span_um": [
+          3.273677702203046,
+          3.273677702203046
+        ],
+        "lambdaJ_span_um": [
+          0.723732293291164,
+          0.723732293291164
+        ],
+        "fraunhofer_period_mT": 2.0678338480000003,
+        "ratio_pearl": 4.000000000000001,
+        "ratio_self_field_span": [
+          2.7634527553068327,
+          2.7634527553068327
+        ],
+        "ratio_order_parameter_span": [
+          0.6109336904650341,
+          0.6109336904650341
+        ],
+        "screening": "marginal",
+        "self_field": "significant",
+        "order_parameter": "suppression",
+        "grade_overall": "C",
+        "flux_focusing_gu": 11.696070952851462
+      },
+      {
+        "id": "project_v1_placeholder",
+        "label": "本项目 v1/v2 的隐含'器件'（占位符，不是器件）",
+        "kind": "placeholder",
+        "material": "al",
+        "reference": "PLAN_v2.md §1.4 / configs/forward_v1.yaml",
+        "grades": {
+          "W": "C",
+          "L_j": "n/a",
+          "L_s": "n/a",
+          "d_sc": "C",
+          "lambda_L": "B",
+          "j_c": "C"
+        },
+        "status": "ok",
+        "W_um": 2.0,
+        "L_j_um": null,
+        "L_s_um": null,
+        "L_char_um": 2.0,
+        "lambda_clem": null,
+        "d_sc_nm": 50.00000000000001,
+        "lambda_L_nm": 16.0,
+        "d_eff_nm": 100.00000000000001,
+        "d_eff_source": "explicit",
+        "j_c_span_A_cm2": [
+          1000.0,
+          1000.0
+        ],
+        "pearl_nm": 10.24,
+        "clem_span_um": [
+          51151.214096922595,
+          51151.214096922595
+        ],
+        "lambdaJ_span_um": [
+          16.183146053108572,
+          16.183146053108572
+        ],
+        "fraunhofer_period_mT": 10.33916924,
+        "ratio_pearl": 0.0051199999999999996,
+        "ratio_self_field_span": [
+          0.12358536426950345,
+          0.12358536426950345
+        ],
+        "ratio_order_parameter_span": [
+          3.909975618976218e-05,
+          3.909975618976218e-05
+        ],
+        "screening": "strong",
+        "self_field": "negligible",
+        "order_parameter": "ok",
+        "grade_overall": "n/a"
+      }
+    ],
+    "materials": {
+      "al": {
+        "label": "Al（蒸发或外延薄膜）",
+        "lambda_L_nm": 16.0,
+        "Tc_K": 1.2,
+        "d_sc_nm_span": [
+          30.0,
+          100.0
+        ],
+        "j_c_A_cm2_span": [
+          100.0,
+          10000.0
+        ],
+        "j_c_A_m2_span": [
+          1000000.0,
+          100000000.0
+        ],
+        "sources": {
+          "lambda_L_0_nm": "Suominen2017 正文：λ_L = 16 nm（引 Khukhareva 1963）；Meservey & Schwartz 1969 同值",
+          "Tc_K": "Al 块材 Tc = 1.18–1.20 K（教科书值）",
+          "d_sc_nm": "蒸发 Al 膜厚常见 30–100 nm；Ghatak 正文未给，只能按工艺估算",
+          "j_c_A_cm2": "半导体/TI 约瑟夫森结量级；本项目未做输运测量"
+        },
+        "grades": {
+          "lambda_L_0_nm": "B",
+          "Tc_K": "B",
+          "d_sc_nm": "C",
+          "j_c_A_cm2": "C"
+        }
+      },
+      "nb": {
+        "label": "Nb（溅射薄膜，Nb/AlOx/Nb）",
+        "lambda_L_nm": 39.0,
+        "Tc_K": 9.2,
+        "d_sc_nm_span": [
+          50.0,
+          200.0
+        ],
+        "j_c_A_cm2_span": [
+          1000.0,
+          1000000.0
+        ],
+        "j_c_A_m2_span": [
+          10000000.0,
+          10000000000.0
+        ],
+        "sources": {
+          "lambda_L_0_nm": "Nb 薄膜 λ_L(0) ≈ 39 nm（常规文献值；本项目未复核到原始测量）",
+          "Tc_K": "Nb 块材 Tc = 9.2 K",
+          "d_sc_nm": "溅射 Nb 电极常见 50–200 nm",
+          "j_c_A_cm2": "Nb/AlOx/Nb 工艺 10³–10⁶ A/cm²（AlOx 透明度决定）"
+        },
+        "grades": {
+          "lambda_L_0_nm": "B",
+          "Tc_K": "B",
+          "d_sc_nm": "C",
+          "j_c_A_cm2": "C"
+        }
+      },
+      "nbn": {
+        "label": "NbN（超薄氮化物）",
+        "lambda_L_nm": 200.0,
+        "Tc_K": 16.0,
+        "d_sc_nm_span": [
+          5.0,
+          20.0
+        ],
+        "j_c_A_cm2_span": [
+          10000.0,
+          1000000.0
+        ],
+        "j_c_A_m2_span": [
+          100000000.0,
+          10000000000.0
+        ],
+        "sources": {
+          "lambda_L_0_nm": "NbN 薄膜 λ_L ≈ 150–250 nm；取 200 nm（PLAN_v3 §3.5；CERN-ACC-2014-0057 亦按 200 nm 估算）",
+          "Tc_K": "NbN 薄膜 Tc = 10–16 K",
+          "d_sc_nm": "超导 NbN 薄膜典型 5–20 nm",
+          "j_c_A_cm2": "NbN 结工艺"
+        },
+        "grades": {
+          "lambda_L_0_nm": "B",
+          "Tc_K": "B",
+          "d_sc_nm": "C",
+          "j_c_A_cm2": "C"
+        }
+      },
+      "nbti": {
+        "label": "NbTi（合金电极，Kim 2025）",
+        "lambda_L_nm": 100.0,
+        "Tc_K": 9.0,
+        "d_sc_nm_span": [
+          50.0,
+          200.0
+        ],
+        "j_c_A_cm2_span": [
+          100.0,
+          10000.0
+        ],
+        "j_c_A_m2_span": [
+          1000000.0,
+          100000000.0
+        ],
+        "sources": {
+          "lambda_L_0_nm": "NbTi 合金 λ_L 量级 ~100 nm；无器件级出处，仅作量级",
+          "Tc_K": "NbTi 块材 Tc ≈ 9–10 K",
+          "d_sc_nm": "溅射 NbTi 电极",
+          "j_c_A_cm2": "Cd3As2 纳米带结，几何未知"
+        },
+        "grades": {
+          "lambda_L_0_nm": "C",
+          "Tc_K": "B",
+          "d_sc_nm": "C",
+          "j_c_A_cm2": "C"
+        }
+      }
+    },
+    "n_computed": 5,
+    "n_real_device_computed": 2,
+    "figure": "reports\\figs\\M8_applicability.png"
+  },
+  "ghatak_case_study": {
+    "observed_dB_mT": 1.44,
+    "paper_geometric_expectation_mT": 5.29,
+    "paper_implied_d_eff_nm": 134.791333550616,
+    "paper_compression": 3.6736111111111116,
+    "W_um": 2.9,
+    "L_j_nm": 70.0,
+    "L_s_nm": 400.0,
+    "d_eff_nm": 102.00000000000001,
+    "lambda_clem_real": 0.13793103448275862,
+    "lambda_clem_m6": 0.38,
+    "lambda_clem_needed": 0.38104645952246124,
+    "L_s_needed_um": 1.1050347326151375,
+    "B_v1_mT": 6.990648573360379,
+    "compression_v1": 4.8546170648335965,
+    "B_clem_real_mT": 3.7039162142144417,
+    "covers_obs_by_clem_real": 2.572164037648918,
+    "B_clem_m6_mT": 1.4428970907564298,
+    "gu_flux_focusing": 19.005821044166282
+  },
+  "holdout": {
+    "T0_ideal": {
+      "models": "v1",
+      "note": "控制组：与 v1.1 训练分布一致",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.04725974284692196,
+          "mean": 0.06522937797077198,
+          "p90": 0.1331268973733906,
+          "frac_within_5pct": 0.522
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.04699132248435468,
+          "mean": 0.0645049233305647,
+          "p90": 0.13168615499330275,
+          "frac_within_5pct": 0.532
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.04699132248435468,
+          "mean": 0.0645049233305647,
+          "p90": 0.13168615499330275,
+          "frac_within_5pct": 0.532
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.04725974284692196,
+          "mean": 0.06522937797077198,
+          "p90": 0.1331268973733906,
+          "frac_within_5pct": 0.522
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.04725974284692196,
+          "mean": 0.06522937797077198,
+          "p90": 0.1331268973733906,
+          "frac_within_5pct": 0.522
+        },
+        "asym_index_median": 0.0,
+        "sym_output_lower_bound_median": 0.0
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.901,
+        "accuracy_clean": 0.919,
+        "macro_f1": 0.9008908441112928,
+        "rect_rate": 0.25,
+        "confusion": [
+          [
+            248,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            240,
+            4,
+            4
+          ],
+          [
+            0,
+            1,
+            216,
+            33
+          ],
+          [
+            0,
+            7,
+            46,
+            197
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.054080366114773154
+        },
+        "ellipse": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04410307143299254
+        },
+        "diamond": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04244744414164896
+        },
+        "trapezoid": {
+          "n": 250,
+          "median_rel_l2_clean": 0.048836491959050085
+        }
+      }
+    },
+    "T1_geometry": {
+      "models": "v1",
+      "note": "现实几何（矩形/圆角矩形 + W log-U）",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.05632848103872985,
+          "mean": 0.07290455244873192,
+          "p90": 0.14186793295025968,
+          "frac_within_5pct": 0.444
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.05641317364963101,
+          "mean": 0.07307835907120626,
+          "p90": 0.14236850645382237,
+          "frac_within_5pct": 0.441
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.05641317364963101,
+          "mean": 0.07307835907120626,
+          "p90": 0.14236850645382237,
+          "frac_within_5pct": 0.441
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.05632848103872985,
+          "mean": 0.07290455244873192,
+          "p90": 0.14186793295025968,
+          "frac_within_5pct": 0.444
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.05632848103872985,
+          "mean": 0.07290455244873192,
+          "p90": 0.14186793295025968,
+          "frac_within_5pct": 0.444
+        },
+        "asym_index_median": 0.0,
+        "sym_output_lower_bound_median": 0.0
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.984,
+        "accuracy_clean": 0.996,
+        "macro_f1": 0.24798387096774194,
+        "rect_rate": 0.984,
+        "confusion": [
+          [
+            984,
+            13,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 750,
+          "median_rel_l2_clean": 0.052419118127591924
+        },
+        "rounded_rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.07771846234140636
+        }
+      }
+    },
+    "T2_mild": {
+      "models": "v1",
+      "note": "有限幅度非对称剖面（PLAN_v3 §3.2 族）",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.049571339266310695,
+          "mean": 0.06204589028715409,
+          "p90": 0.118622708528756,
+          "frac_within_5pct": 0.505
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.04890398776795564,
+          "mean": 0.06158498943921899,
+          "p90": 0.11932150993967185,
+          "frac_within_5pct": 0.51
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.04880276214619339,
+          "mean": 0.06142677319349765,
+          "p90": 0.11878826496040434,
+          "frac_within_5pct": 0.511
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.049339699572177695,
+          "mean": 0.061855091372200605,
+          "p90": 0.11850269723797657,
+          "frac_within_5pct": 0.507
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.02194149545320531,
+          "mean": 0.0280723720771216,
+          "p90": 0.05101580260844715,
+          "frac_within_5pct": 0.897
+        },
+        "asym_index_median": 0.08887880274660614,
+        "sym_output_lower_bound_median": 0.04443940137330307
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 1.0,
+        "accuracy_clean": 1.0,
+        "macro_f1": 1.0,
+        "rect_rate": 0.25,
+        "confusion": [
+          [
+            250,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            250,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            250,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            250
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04940640460062069
+        },
+        "ellipse": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04786626891501805
+        },
+        "diamond": {
+          "n": 250,
+          "median_rel_l2_clean": 0.051105943726097856
+        },
+        "trapezoid": {
+          "n": 250,
+          "median_rel_l2_clean": 0.0461791725836294
+        }
+      }
+    },
+    "T3_strong": {
+      "models": "v1",
+      "note": "v1.0 数据集那一族非对称剖面（大幅）",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.11415521275681134,
+          "mean": 0.17272069785820696,
+          "p90": 0.38752746964159523,
+          "frac_within_5pct": 0.196
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.11365359689028855,
+          "mean": 0.1718821776874795,
+          "p90": 0.38310973719228897,
+          "frac_within_5pct": 0.199
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.11356219635175109,
+          "mean": 0.1716714142982142,
+          "p90": 0.3830390518846398,
+          "frac_within_5pct": 0.199
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.11415521275681134,
+          "mean": 0.17249077774438312,
+          "p90": 0.38673206488306117,
+          "frac_within_5pct": 0.196
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.060430305178539326,
+          "mean": 0.10991337967830879,
+          "p90": 0.2644413194422934,
+          "frac_within_5pct": 0.422
+        },
+        "asym_index_median": 0.1954661204684011,
+        "sym_output_lower_bound_median": 0.09773306023420054
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.899,
+        "accuracy_clean": 0.906,
+        "macro_f1": 0.8992896154908274,
+        "rect_rate": 0.245,
+        "confusion": [
+          [
+            245,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            233,
+            4,
+            13
+          ],
+          [
+            0,
+            3,
+            225,
+            22
+          ],
+          [
+            0,
+            4,
+            50,
+            196
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.1334869493560631
+        },
+        "ellipse": {
+          "n": 250,
+          "median_rel_l2_clean": 0.12102182615672555
+        },
+        "diamond": {
+          "n": 250,
+          "median_rel_l2_clean": 0.09591524386043507
+        },
+        "trapezoid": {
+          "n": 250,
+          "median_rel_l2_clean": 0.11871987895119601
+        }
+      }
+    },
+    "T4_measure": {
+      "models": "v1",
+      "note": "测量代理噪声（电压判据 + 系统标定）",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.08302074398695711,
+          "mean": 0.09100200141658564,
+          "p90": 0.15947930529323023,
+          "frac_within_5pct": 0.256
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.04699132248435468,
+          "mean": 0.0645049233305647,
+          "p90": 0.13168615499330275,
+          "frac_within_5pct": 0.532
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.04699132248435468,
+          "mean": 0.0645049233305647,
+          "p90": 0.13168615499330275,
+          "frac_within_5pct": 0.532
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.08302074398695711,
+          "mean": 0.09100200141658564,
+          "p90": 0.15947930529323023,
+          "frac_within_5pct": 0.256
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.08302074398695711,
+          "mean": 0.09100200141658564,
+          "p90": 0.15947930529323023,
+          "frac_within_5pct": 0.256
+        },
+        "asym_index_median": 0.0,
+        "sym_output_lower_bound_median": 0.0
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.824,
+        "accuracy_clean": 0.919,
+        "macro_f1": 0.822362746691625,
+        "rect_rate": 0.25,
+        "confusion": [
+          [
+            246,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            227,
+            11,
+            9
+          ],
+          [
+            0,
+            19,
+            178,
+            53
+          ],
+          [
+            1,
+            22,
+            54,
+            173
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.054080366114773154
+        },
+        "ellipse": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04410307143299254
+        },
+        "diamond": {
+          "n": 250,
+          "median_rel_l2_clean": 0.04244744414164896
+        },
+        "trapezoid": {
+          "n": 250,
+          "median_rel_l2_clean": 0.048836491959050085
+        }
+      }
+    },
+    "T5_real_mild": {
+      "models": "v1",
+      "note": "T1+T2+T4：温和的现实",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.06450348770075638,
+          "mean": 0.07633309783048761,
+          "p90": 0.14107382272079158,
+          "frac_within_5pct": 0.349
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.05989733481531748,
+          "mean": 0.07184160807766446,
+          "p90": 0.13580707214408985,
+          "frac_within_5pct": 0.41
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.0595267829463499,
+          "mean": 0.07165437507883252,
+          "p90": 0.13501352777994222,
+          "frac_within_5pct": 0.412
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.06444752167552256,
+          "mean": 0.07615122305061607,
+          "p90": 0.14075832561403392,
+          "frac_within_5pct": 0.351
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.030144196230710615,
+          "mean": 0.038440876327282165,
+          "p90": 0.06989338107493298,
+          "frac_within_5pct": 0.794
+        },
+        "asym_index_median": 0.10521992498900487,
+        "sym_output_lower_bound_median": 0.052609962494502435
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 1.0,
+        "accuracy_clean": 1.0,
+        "macro_f1": 0.25,
+        "rect_rate": 1.0,
+        "confusion": [
+          [
+            1000,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 750,
+          "median_rel_l2_clean": 0.05479359048598234
+        },
+        "rounded_rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.07238158313331947
+        }
+      }
+    },
+    "T6_real_strong": {
+      "models": "v1",
+      "note": "T1+T3+T4：最坏的现实",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.13044878424120648,
+          "mean": 0.18504977321591956,
+          "p90": 0.39988117401449985,
+          "frac_within_5pct": 0.159
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.12882427200402094,
+          "mean": 0.18225284318342194,
+          "p90": 0.4014599117131972,
+          "frac_within_5pct": 0.184
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.12826632473818997,
+          "mean": 0.1819875829621203,
+          "p90": 0.40114188646195637,
+          "frac_within_5pct": 0.186
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.13007178205255587,
+          "mean": 0.1848010035191661,
+          "p90": 0.3995418395844101,
+          "frac_within_5pct": 0.16
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.07238536358590161,
+          "mean": 0.12139403759018204,
+          "p90": 0.28037809599192376,
+          "frac_within_5pct": 0.336
+        },
+        "asym_index_median": 0.2053148364112661,
+        "sym_output_lower_bound_median": 0.10265741820563305
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.955,
+        "accuracy_clean": 0.979,
+        "macro_f1": 0.24424552429667518,
+        "rect_rate": 0.955,
+        "confusion": [
+          [
+            955,
+            41,
+            1,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 750,
+          "median_rel_l2_clean": 0.11947537339151931
+        },
+        "rounded_rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.13964103249437743
+        }
+      }
+    },
+    "T7_real_mild_v2": {
+      "models": "v2",
+      "note": "T5 的物理换成 v2（Clem），重评 v2 模型",
+      "taskA": {
+        "n": 1000,
+        "rel_l2_noisy_plain": {
+          "median": 0.08553054582630484,
+          "mean": 0.09409371882207256,
+          "p90": 0.15480422739548858,
+          "frac_within_5pct": 0.125
+        },
+        "rel_l2_clean_plain": {
+          "median": 0.08632050334984831,
+          "mean": 0.09486117811592368,
+          "p90": 0.15584192925992815,
+          "frac_within_5pct": 0.106
+        },
+        "rel_l2_clean_mirror_best": {
+          "median": 0.08554462066515836,
+          "mean": 0.09392009341123363,
+          "p90": 0.15501655056507999,
+          "frac_within_5pct": 0.116
+        },
+        "rel_l2_noisy_mirror_best": {
+          "median": 0.08473222009812428,
+          "mean": 0.09310922524572325,
+          "p90": 0.15357502953364882,
+          "frac_within_5pct": 0.134
+        },
+        "rel_l2_clean_vs_symtruth": {
+          "median": 0.058744608684400686,
+          "mean": 0.06349695455153492,
+          "p90": 0.10468434806884604,
+          "frac_within_5pct": 0.385
+        },
+        "asym_index_median": 0.10521992498900487,
+        "sym_output_lower_bound_median": 0.052609962494502435
+      },
+      "taskB": {
+        "n": 1000,
+        "accuracy": 0.982,
+        "accuracy_clean": 1.0,
+        "macro_f1": 0.2477295660948537,
+        "rect_rate": 0.982,
+        "confusion": [
+          [
+            982,
+            18,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "taskA_by_geom": {
+        "rect": {
+          "n": 750,
+          "median_rel_l2_clean": 0.08218579465802472
+        },
+        "rounded_rect": {
+          "n": 250,
+          "median_rel_l2_clean": 0.09431930419352905
+        }
+      },
+      "taskA_by_lambda": [
+        {
+          "lambda": [
+            0.1,
+            0.3
+          ],
+          "n": 228,
+          "median_err": 0.10737432003311023
+        },
+        {
+          "lambda": [
+            0.3,
+            1.0
+          ],
+          "n": 285,
+          "median_err": 0.07234082456613773
+        },
+        {
+          "lambda": [
+            1.0,
+            2.0
+          ],
+          "n": 152,
+          "median_err": 0.07699741032400999
+        },
+        {
+          "lambda": [
+            2.0,
+            10.1
+          ],
+          "n": 335,
+          "median_err": 0.08468405677472929
+        }
+      ]
+    }
+  },
+  "deff_audit": {
+    "cells": [
+      {
+        "d_eff_true_nm": 50.0,
+        "expected_bias_frac": 0.5,
+        "median_rel_err": 0.6461069593720783,
+        "p90_rel_err": 0.9422006384844748,
+        "median_rel_err_clean": 0.6570891958544978,
+        "frac_within_5pct": 0.0,
+        "pred_over_true_median": 0.3538930406279217
+      },
+      {
+        "d_eff_true_nm": 100.0,
+        "expected_bias_frac": 0.0,
+        "median_rel_err": 0.06827551181496591,
+        "p90_rel_err": 0.4404397437506401,
+        "median_rel_err_clean": 0.06028687813885943,
+        "frac_within_5pct": 0.39,
+        "pred_over_true_median": 0.9815218459722796
+      },
+      {
+        "d_eff_true_nm": 200.0,
+        "expected_bias_frac": 1.0,
+        "median_rel_err": 0.9956382247198614,
+        "p90_rel_err": 1.1690090175184822,
+        "median_rel_err_clean": 0.9792645874722739,
+        "frac_within_5pct": 0.0,
+        "pred_over_true_median": 1.9956382247198614
+      },
+      {
+        "d_eff_true_nm": 400.0,
+        "expected_bias_frac": 3.0,
+        "median_rel_err": 2.970950732288105,
+        "p90_rel_err": 3.247007538853367,
+        "median_rel_err_clean": 2.9295999233228764,
+        "frac_within_5pct": 0.0,
+        "pred_over_true_median": 3.970950732288105
+      }
+    ],
+    "baseline": {
+      "dataset": "data/v1_1_tc/dataset.h5",
+      "n": 1500,
+      "median_rel_err_all": 0.036329699666523566,
+      "by_W_um": [
+        {
+          "W_um": [
+            0.5,
+            0.8
+          ],
+          "n": 44,
+          "median_rel_err": 0.5475518791025631
+        },
+        {
+          "W_um": [
+            0.8,
+            1.2
+          ],
+          "n": 67,
+          "median_rel_err": 0.173357613175862
+        },
+        {
+          "W_um": [
+            1.2,
+            2.0
+          ],
+          "n": 121,
+          "median_rel_err": 0.06719526893058234
+        },
+        {
+          "W_um": [
+            2.0,
+            3.0
+          ],
+          "n": 134,
+          "median_rel_err": 0.044345857896440286
+        },
+        {
+          "W_um": [
+            3.0,
+            5.0
+          ],
+          "n": 323,
+          "median_rel_err": 0.03696043241876238
+        },
+        {
+          "W_um": [
+            5.0,
+            10.1
+          ],
+          "n": 811,
+          "median_rel_err": 0.02769662643871223
+        }
+      ]
+    },
+    "figure": "reports\\figs\\M8_deff_audit.png",
+    "source": "data\\reality\\_deff_source.h5"
+  }
+}

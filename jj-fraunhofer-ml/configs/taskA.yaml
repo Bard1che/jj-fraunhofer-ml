@@ -1,0 +1,24 @@
+# T-A：给定几何，反演剖面 rho(v)。对应 PLAN_v2.md §2（M4）。
+task: A
+dataset: data/v1_1/dataset.h5
+
+model:
+  name: cnn1d_inverter
+  in_channels: 7
+  out_dim: 64
+  channels: [32, 64, 96]
+  dropout: 0.1
+
+training:
+  epochs: 80
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 15
+  seed: 0
+
+loss:
+  mse_weight: 1.0
+  forward_weight: 0.1
+
+output: runs/taskA/

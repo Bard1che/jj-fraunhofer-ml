@@ -1,0 +1,27 @@
+{
+  "paper": "H. J. Suominen et al., PRB 95, 035307 (2017), arXiv:1611.00190",
+  "device": "suominen2017_dev",
+  "figure": "Fig.1(c)",
+  "W_um": 1.5,
+  "L_j_um": 0.45,
+  "lambda_L_nm": 16.0,
+  "T_K": 0.03,
+  "field_orientation": "perpendicular to film (B_z)",
+  "digitization": "fig1ed9.pdf（e-print 源）里的 200×201 光栅热图；光栅是转置的：列=B(−10..10 mT)、行=I(−400..400 nA)；每列从 I=0 向上找连续暗区（R≈0）的半宽，即 Ic。像素分辨率 0.1 mT。",
+  "curves": [
+    {
+      "id": "suominen2017_fig1c",
+      "file": "fig1c.csv",
+      "Vg_V": null,
+      "source": "dark_boundary",
+      "B_mT": [
+        -6.65,
+        6.649999999999999
+      ],
+      "n": 81,
+      "px_mT": 0.1,
+      "ic_max_nA": 354.228855721393,
+      "sigma_model": "sqrt((4 nA)^2 + (0.05*Ic)^2)"
+    }
+  ]
+}

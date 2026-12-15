@@ -1,0 +1,99 @@
+{
+  "task": "B",
+  "runs": [
+    "runs/taskB",
+    "runs/taskB_s1",
+    "runs/taskB_s2"
+  ],
+  "dataset": "data\\v2_l0\\dataset.h5",
+  "on_eval_dataset": {
+    "n": 150,
+    "accuracy": 0.9066666666666666,
+    "macro_f1": 0.903841533180778,
+    "accuracy_clean": 0.92,
+    "macro_f1_clean": 0.9185414733359938,
+    "confusion": [
+      [
+        37,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        39,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        32,
+        4
+      ],
+      [
+        0,
+        1,
+        8,
+        28
+      ]
+    ]
+  },
+  "by_lambda": [],
+  "by_shape": {
+    "rect": {
+      "n": 38,
+      "median_err": 0.0,
+      "mean_lambda": 0.00020000000949949026
+    },
+    "ellipse": {
+      "n": 39,
+      "median_err": 0.0,
+      "mean_lambda": 0.0002000000240514055
+    },
+    "diamond": {
+      "n": 36,
+      "median_err": 0.0,
+      "mean_lambda": 0.00020000000949949026
+    },
+    "trapezoid": {
+      "n": 37,
+      "median_err": 0.0,
+      "mean_lambda": 0.00020000000949949026
+    }
+  },
+  "on_control_v1_1": {
+    "n": 1500,
+    "accuracy": 0.9113333333333333,
+    "macro_f1": 0.9121762932257331,
+    "accuracy_clean": 0.9273333333333333,
+    "macro_f1_clean": 0.928252318699046,
+    "confusion": [
+      [
+        359,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        372,
+        3,
+        4
+      ],
+      [
+        0,
+        3,
+        320,
+        54
+      ],
+      [
+        0,
+        9,
+        57,
+        316
+      ]
+    ]
+  },
+  "figure": "reports\\figs\\M6_l0control_B.png"
+}

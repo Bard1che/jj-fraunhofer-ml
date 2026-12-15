@@ -1,0 +1,49 @@
+{
+  "task": "A",
+  "runs": [
+    "runs/taskA",
+    "runs/taskA_s1",
+    "runs/taskA_s2"
+  ],
+  "dataset": "data\\v2_l0\\dataset.h5",
+  "on_eval_dataset": {
+    "n": 150,
+    "rel_l2_noisy_median": 0.043518632650375366,
+    "rel_l2_noisy_mean": 0.062412846833467484,
+    "rel_l2_clean_median": 0.04620663821697235,
+    "rel_l2_clean_mean": 0.06217707321047783,
+    "frac_within_5pct_clean": 0.5533333333333333
+  },
+  "by_lambda": [],
+  "by_shape": {
+    "rect": {
+      "n": 38,
+      "median_err": 0.04590839892625809,
+      "mean_lambda": 0.00020000000949949026
+    },
+    "ellipse": {
+      "n": 39,
+      "median_err": 0.05098565295338631,
+      "mean_lambda": 0.0002000000240514055
+    },
+    "diamond": {
+      "n": 36,
+      "median_err": 0.05072293430566788,
+      "mean_lambda": 0.00020000000949949026
+    },
+    "trapezoid": {
+      "n": 37,
+      "median_err": 0.036520976573228836,
+      "mean_lambda": 0.00020000000949949026
+    }
+  },
+  "on_control_v1_1": {
+    "n": 1500,
+    "rel_l2_noisy_median": 0.04314664751291275,
+    "rel_l2_noisy_mean": 0.0608956441283226,
+    "rel_l2_clean_median": 0.04246872663497925,
+    "rel_l2_clean_mean": 0.06052122637629509,
+    "frac_within_5pct_clean": 0.568
+  },
+  "figure": "reports\\figs\\M6_l0control_A.png"
+}

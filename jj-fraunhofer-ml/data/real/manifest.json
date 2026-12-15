@@ -1,0 +1,9 @@
+{
+  "n_curves": 7,
+  "papers": [
+    "ghatak2018",
+    "suominen2017",
+    "kim2025"
+  ],
+  "generated_by": "scripts/digitize_real_data.py"
+}

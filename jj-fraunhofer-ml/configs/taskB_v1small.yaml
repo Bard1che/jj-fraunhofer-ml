@@ -1,0 +1,30 @@
+# T-B（数据量匹配对照）：与 taskB_v2.yaml 同架构/同超参（含动态噪声增强），
+# 数据换成 v1 物理的 data/v1_1_small（与 v2 数据集共用同一批剖面/几何参数）。
+task: B
+dataset: data/v1_1_small/dataset.h5
+
+model:
+  name: cnn1d_classifier
+  in_channels: 2
+  num_classes: 4
+  channels: [32, 64, 128, 128]
+  dropout: 0.1
+  kernel_size: 15
+
+training:
+  epochs: 200
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 35
+  seed: 0
+
+augmentation:
+  enabled: true
+  sigma_mult_range: [0.005, 0.05]
+  offset_frac: 0.02
+  B_scale_range: [0.98, 1.02]
+  B_offset_range: [-0.05, 0.05]
+
+output: runs/taskB_v1small/
+

@@ -1,0 +1,413 @@
+{
+  "prior_applicability": {
+    "prior": {
+      "n": 4000,
+      "ratio_pearl": {
+        "median": 0.022592616916421376,
+        "p05": 0.0011527906364399657,
+        "p95": 8.62160957169979,
+        "frac_weak_screening": 0.045,
+        "frac_marginal": 0.05225,
+        "frac_strong": 0.90275
+      },
+      "ratio_self_field": {
+        "median": 1.0287447304285013,
+        "p95": 20.727667246227988,
+        "frac_flagged": 0.65175
+      },
+      "ratio_ell": {
+        "median": 0.0022978560777805403,
+        "frac_ok": 0.85175
+      },
+      "W_um": {
+        "p05": 0.6229553809449944,
+        "median": 3.3277628756390367,
+        "p95": 16.662263790524513
+      },
+      "d_eff_nm": {
+        "p05": 138.8407523788141,
+        "median": 436.2254213406811,
+        "p95": 1030.0943558514616
+      },
+      "eta": {
+        "median": 2.2295031599437234,
+        "p95": 4.587229295626094
+      },
+      "b_per_u_T": {
+        "p05_mT": 0.08118116768564212,
+        "median_mT": 0.6941262582818046,
+        "p95_mT": 5.904661938830496
+      },
+      "T_over_Tc": {
+        "min": 0.020207398264995236,
+        "median": 0.42717788828756686,
+        "max": 0.849938769971678
+      },
+      "material_counts": {
+        "al": 1400,
+        "nb": 1400,
+        "nbn": 600,
+        "nbti": 600
+      }
+    },
+    "anchors": {
+      "ghatak2018_dev1": {
+        "W_um": 2.9000000000000004,
+        "d_eff_nm": 102.0,
+        "pearl_nm": 10.24,
+        "ratio_pearl": 0.025600000000000005,
+        "ratio_self_field": 0.07930229290667823,
+        "ratio_order_parameter": 1.0885372123229793e-05,
+        "screening": "strong",
+        "self_field": "negligible",
+        "order_parameter": "ok",
+        "fraunhofer_period_mT": 6.990648573360379
+      },
+      "suominen2017_dev": {
+        "W_um": 1.5,
+        "d_eff_nm": 482.0,
+        "pearl_nm": 51.2,
+        "ratio_pearl": 0.034133333333333335,
+        "ratio_self_field": 0.6435048500736658,
+        "ratio_order_parameter": 0.0002932481714232164,
+        "screening": "strong",
+        "self_field": "significant",
+        "order_parameter": "ok",
+        "fraunhofer_period_mT": 2.860074478561549
+      }
+    },
+    "thresholds": {
+      "CLEM_WEAK_SCREENING_MIN": 10.0,
+      "CLEM_MARGINAL_MIN": 3.0,
+      "SELF_FIELD_MAX_W_OVER_LAMBDA_J": 0.5,
+      "ORDER_PARAMETER_MAX_W_OVER_ELL": 0.3
+    }
+  },
+  "identifiability": {
+    "device": {
+      "shape": "rect",
+      "W": 3.099073363116249e-06,
+      "L_j": 3.6201518873615376e-07,
+      "d_eff": 3.92421543862573e-07,
+      "eta": 1.0349282486562132,
+      "c2": 0.11200326829994928,
+      "c3": 0.12580669637127193
+    },
+    "exact_degeneracy_max_abs": 0.0,
+    "mean_abs_sensitivity_per_lnP": 0.6107602692323537,
+    "sigma_lnP": {
+      "noise_0.005": 0.00818651810191313,
+      "noise_0.010": 0.01637303620382626,
+      "noise_0.020": 0.03274607240765252
+    },
+    "sigma_ln_deff_from_material_prior": 0.009506434296768097,
+    "sigma_eta_over_eta": {
+      "noise_0.005": 0.012545571795327629,
+      "noise_0.010": 0.018932739040365347,
+      "noise_0.020": 0.034098057879679754
+    },
+    "interpretation": "η 与 d_eff 只以乘积 η·d_eff 进入图案：单条曲线对两者严格简并（差 ~1e-16）。乘积的精度由曲线噪声决定（σ_lnP），而把 η 单独定下来只能靠 d_eff 的先验（L_j 版图 + 材料 λ_L），于是 σ_η/η ≥ σ_ln d_eff。",
+    "stacks": {
+      "Al, L_j=70 nm (Ghatak 类)": {
+        "lambda_L_nm": 16.0,
+        "L_j_nm": 70.0,
+        "d_eff_nm": 102.00000000000001,
+        "frac_2lambda": 0.3137254901960784,
+        "sigma_ln_deff": 0.04091011322756287,
+        "sigma_eta_over_eta_at_1pct": 0.04406488033370589
+      },
+      "Al, L_j=450 nm (Suominen 类)": {
+        "lambda_L_nm": 16.0,
+        "L_j_nm": 450.0,
+        "d_eff_nm": 482.0,
+        "frac_2lambda": 0.06639004149377593,
+        "sigma_ln_deff": 0.008657326865583844,
+        "sigma_eta_over_eta_at_1pct": 0.018520950920224512
+      },
+      "Nb, L_j=200 nm (AlOx)": {
+        "lambda_L_nm": 39.0,
+        "L_j_nm": 200.0,
+        "d_eff_nm": 278.0,
+        "frac_2lambda": 0.28057553956834536,
+        "sigma_ln_deff": 0.03658732698274396,
+        "sigma_eta_over_eta_at_1pct": 0.04008377240572586
+      },
+      "NbN, L_j=100 nm": {
+        "lambda_L_nm": 200.0,
+        "L_j_nm": 100.0,
+        "d_eff_nm": 500.0,
+        "frac_2lambda": 0.8,
+        "sigma_ln_deff": 0.10432078873028533,
+        "sigma_eta_over_eta_at_1pct": 0.10559783745816309
+      }
+    }
+  },
+  "node_lifting": {
+    "table": {
+      "rect": {
+        "first_zeros_u": [
+          0.9999999999999937,
+          2.0
+        ],
+        "fill_vs_c2": {
+          "0.00": 6.359497460699219e-15,
+          "0.05": 6.3855934198374125e-15,
+          "0.05_analytic_c2Z2": 3.168537990815811e-16,
+          "0.10": 6.3862231227460746e-15,
+          "0.10_analytic_c2Z2": 6.337075981631622e-16,
+          "0.20": 6.385141120639133e-15,
+          "0.20_analytic_c2Z2": 1.2674151963263243e-15,
+          "0.30": 6.382659709901663e-15,
+          "0.30_analytic_c2Z2": 1.9011227944894862e-15
+        },
+        "c0_value": 6.359497460699219e-15,
+        "second_harmonic_at_node": 6.3370759816316215e-15
+      },
+      "ellipse": {
+        "first_zeros_u": [
+          1.2221630340398344,
+          2.2390607393732083
+        ],
+        "fill_vs_c2": {
+          "0.00": 6.751778400103989e-17,
+          "0.05": 0.0022750923915895367,
+          "0.05_analytic_c2Z2": 0.002286329628783134,
+          "0.10": 0.004486947088709555,
+          "0.10_analytic_c2Z2": 0.004572659257566268,
+          "0.20": 0.008557469478544839,
+          "0.20_analytic_c2Z2": 0.009145318515132537,
+          "0.30": 0.012070507491614696,
+          "0.30_analytic_c2Z2": 0.013717977772698804
+        },
+        "c0_value": 6.751778400103989e-17,
+        "second_harmonic_at_node": 0.04572659257566268
+      },
+      "rect+b_sin(pi v)=0.2": {
+        "first_zeros_u": [
+          0.9999999999999937,
+          2.0
+        ],
+        "fill_vs_c2": {
+          "0.00": 0.08482985216287288,
+          "0.05": 0.0860969698746416,
+          "0.05_analytic_c2Z2": 0.00169237168198735,
+          "0.10": 0.08656105786275882,
+          "0.10_analytic_c2Z2": 0.0033847433639747,
+          "0.20": 0.08571145395494527,
+          "0.20_analytic_c2Z2": 0.0067694867279494,
+          "0.30": 0.08357690145280866,
+          "0.30_analytic_c2Z2": 0.0101542300919241
+        },
+        "c0_value": 0.08482985216287288,
+        "second_harmonic_at_node": 0.033847433639747
+      },
+      "rounded_rect(q=0.1)": {
+        "first_zeros_u": [
+          1.018831035150669,
+          2.036655927844978
+        ],
+        "fill_vs_c2": {
+          "0.00": 1.4120740822025096e-17,
+          "0.05": 2.3982652172840148e-05,
+          "0.05_analytic_c2Z2": 2.4101108351543353e-05,
+          "0.10": 4.729869070116507e-05,
+          "0.10_analytic_c2Z2": 4.8202216703086706e-05,
+          "0.20": 9.020768331961508e-05,
+          "0.20_analytic_c2Z2": 9.640443340617341e-05,
+          "0.30": 0.00012724001178624365,
+          "0.30_analytic_c2Z2": 0.0001446066501092601
+        },
+        "c0_value": 1.4120740822025096e-17,
+        "second_harmonic_at_node": 0.00048202216703086703
+      }
+    },
+    "note": "矩形的整数节点不会被 c2 抬起（sinc 的各阶同时为零）；非对称剖面的节点填充来自 |FT_odd| 在求和中按平方相加（|FT|² = |FT_sym|² + |FT_odd|²），与 c2 无关；椭圆/圆角矩形两类机制同时存在。"
+  },
+  "measurement": {
+    "device_note": "算例曲线：ellipse + c2=0.1，I_c(0)=1，u∈[-8,8]",
+    "node": {
+      "ic_clean_at_node": 0.0012830720674478534,
+      "abs_bias_at_node": 0.018758042520575065,
+      "rel_bias_at_node": 14.619632830045557,
+      "rel_bias_median": 0.3653669844821182,
+      "I_noise_frac": 0.02
+    },
+    "current_noise": {
+      "sigma_abs": 0.01,
+      "std_after_criterion": 0.01025613452951381,
+      "mean_bias": -0.00016338087383809035
+    },
+    "sweep": {
+      "100": {
+        "rsj_max_abs_bias": 6.938893903907228e-18,
+        "naive_max_abs_bias": 0.008251274290898447,
+        "naive_mean_bias": -0.0003664580618733888
+      },
+      "200": {
+        "rsj_max_abs_bias": 6.938893903907228e-18,
+        "naive_max_abs_bias": 0.0032326853224384777,
+        "naive_mean_bias": 2.4811784139497878e-05
+      },
+      "400": {
+        "rsj_max_abs_bias": 6.938893903907228e-18,
+        "naive_max_abs_bias": 0.001142966153853009,
+        "naive_mean_bias": 5.811895799230918e-05
+      },
+      "800": {
+        "rsj_max_abs_bias": 6.938893903907228e-18,
+        "naive_max_abs_bias": 0.00043449387162947106,
+        "naive_mean_bias": 1.5920611703391174e-05
+      },
+      "1600": {
+        "rsj_max_abs_bias": 3.469446951953614e-18,
+        "naive_max_abs_bias": 0.0002330662853222698,
+        "naive_mean_bias": 7.76904248374954e-06
+      }
+    },
+    "voltage_noise": {
+      "0.05": {
+        "mean_bias": -8.289266823315591e-05,
+        "std": 0.0007089497434230191,
+        "max_abs_bias": 0.0036103245698252857
+      },
+      "0.10": {
+        "mean_bias": -0.000510870493777392,
+        "std": 0.0015689070156679635,
+        "max_abs_bias": 0.0069646996507571005
+      },
+      "0.20": {
+        "mean_bias": -0.002080145571931354,
+        "std": 0.0033905539515627385,
+        "max_abs_bias": 0.023481208427329894
+      }
+    },
+    "ghatak_criterion": {
+      "i_noise_frac": 0.027570995312930793,
+      "note": "V_c=2 μV、R_n=186 Ω、I_c=0.39 μA（Ghatak 2018）→ 近节点绝对偏差 2.8 %·I_c0"
+    }
+  },
+  "datasets": {
+    "v3_u": {
+      "path": "data/v3/dataset.h5",
+      "file_mb": 15.89,
+      "version": "3.0",
+      "forward_model": "v3(screening=none,eta=constant)",
+      "axis": "u",
+      "n_samples": 5000,
+      "split": {
+        "train": 2724,
+        "val": 583,
+        "test": 1693
+      },
+      "ood": 1110,
+      "materials": {
+        "0": 1750,
+        "1": 1750,
+        "2": 750,
+        "3": 750
+      },
+      "W_um": [
+        0.5,
+        3.294,
+        19.991
+      ],
+      "d_eff_nm_median": 426.9,
+      "eta_median": 2.216,
+      "T_over_Tc_range": [
+        0.02,
+        0.85
+      ],
+      "c2_abs_median": 0.1488,
+      "c3_abs_median": 0.0748,
+      "min_Ic": 0.0,
+      "min_Ic_clean": 1.541431811347138e-05,
+      "max_abs_rho_integral_error": 1.419158213167293e-08,
+      "asymmetry_median": 0.0971,
+      "asymmetry_p90": 0.2481,
+      "b_per_u_T_median_mT": 0.70739,
+      "applicability": {
+        "pearl_min_ratio_median": 0.0222,
+        "pearl_frac_weak_screening": 0.0474,
+        "self_field_median": 0.977,
+        "self_field_frac_flagged": 0.6464,
+        "ell_median": 0.002,
+        "ell_frac_ok": 0.8544
+      },
+      "points_per_period": 64.25,
+      "generation_seconds": 3.7
+    },
+    "v3_B": {
+      "path": "data/v3/dataset_B.h5",
+      "file_mb": 22.69,
+      "version": "3.0",
+      "forward_model": "v3(screening=none,eta=constant)",
+      "axis": "b",
+      "n_samples": 1000,
+      "split": {
+        "train": 596,
+        "val": 127,
+        "test": 277
+      },
+      "ood": 150,
+      "materials": {
+        "0": 350,
+        "1": 350,
+        "2": 150,
+        "3": 150
+      },
+      "W_um": [
+        0.501,
+        1.257,
+        2.996
+      ],
+      "d_eff_nm_median": 422.1,
+      "eta_median": 2.225,
+      "T_over_Tc_range": [
+        0.022,
+        0.849
+      ],
+      "c2_abs_median": 0.1405,
+      "c3_abs_median": 0.0727,
+      "min_Ic": 0.0,
+      "min_Ic_clean": 2.7773317924584262e-05,
+      "max_abs_rho_integral_error": 1.088021295281294e-08,
+      "asymmetry_median": 0.1052,
+      "asymmetry_p90": 0.2435,
+      "b_per_u_T_median_mT": 1.89456,
+      "applicability": {
+        "pearl_min_ratio_median": 0.0522,
+        "pearl_frac_weak_screening": 0.081,
+        "self_field_median": 0.338,
+        "self_field_frac_flagged": 0.423,
+        "ell_median": 0.001,
+        "ell_frac_ok": 0.925
+      },
+      "points_per_period": 47.0,
+      "generation_seconds": 8.65
+    }
+  },
+  "median_device": {
+    "shape": "rect",
+    "j_params": {
+      "family": "linear",
+      "coeffs": [
+        [
+          0.14988725915920853,
+          -0.050729529742203315
+        ]
+      ],
+      "l1_bound": 1.0
+    },
+    "W": 3.099073363116249e-06,
+    "L_j": 3.6201518873615376e-07,
+    "L_s": 5.773982705417408e-06,
+    "d_eff": 3.92421543862573e-07,
+    "eta": 1.0349282486562132,
+    "c2": 0.11200326829994928,
+    "c3": 0.12580669637127193,
+    "T": 0.4214269605292164,
+    "lambda_L1": 1.4304069855188285e-08,
+    "lambda_L2": 1.610228527123095e-08,
+    "lambda_scale_ln_std": 0.13040098591285665
+  }
+}

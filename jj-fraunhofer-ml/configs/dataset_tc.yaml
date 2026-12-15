@@ -1,0 +1,15 @@
+# T-C 固定 B 轴数据集（v1.1 物理表示修正，M5 审计结论）。
+# 原表示：固定 u 网格 → B 轴范围 ∝ 1/W，模型可直接从 B 轴读出 W（不物理）。
+# 新表示：固定 B ∈ [-150, 150] mT、2049 点，逐样本按 u = B·W·d_eff/Φ0 计算 I_c(B)。
+source_dataset: data/v1_1/dataset.h5
+output: data/v1_1_tc/dataset.h5
+B_max_mT: 150.0
+n_points: 2049
+
+noise:
+  sigma_mult_range: [0.005, 0.05]
+  offset_frac: 0.02
+  B_scale_range: [0.98, 1.02]
+  B_offset_frac_of_period: 0.05
+
+seed: 0

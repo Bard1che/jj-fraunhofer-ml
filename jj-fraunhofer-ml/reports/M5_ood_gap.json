@@ -1,0 +1,98 @@
+{
+  "family_A": {
+    "task": "A",
+    "label": "Fourier -> GMM",
+    "run": "runs\\ood_family_taskA",
+    "in_domain": {
+      "n": 738,
+      "rel_l2_clean_median": 0.0510815754532814,
+      "rel_l2_clean_mean": 0.06238377094268799
+    },
+    "ood": {
+      "n": 762,
+      "rel_l2_clean_median": 0.09765628725290298,
+      "rel_l2_clean_mean": 0.12935590744018555
+    }
+  },
+  "family_B": {
+    "task": "B",
+    "label": "Fourier -> GMM",
+    "run": "runs\\ood_family_taskB",
+    "in_domain": {
+      "n": 738,
+      "accuracy": 0.9607046070460704,
+      "macro_f1": 0.9612291411902409
+    },
+    "ood": {
+      "n": 762,
+      "accuracy": 0.7782152230971129,
+      "macro_f1": 0.7807685793587951
+    }
+  },
+  "family_C": {
+    "task": "C",
+    "label": "Fourier -> GMM",
+    "run": "runs\\ood_family_taskC",
+    "in_domain": {
+      "n": 738,
+      "rel_err_median": 0.03915264829993248,
+      "rel_err_mean": 0.06521043181419373,
+      "frac_within_5pct": 0.6260162601626016
+    },
+    "ood": {
+      "n": 762,
+      "rel_err_median": 0.05660988390445709,
+      "rel_err_mean": 0.09545045346021652,
+      "frac_within_5pct": 0.45013123359580054
+    }
+  },
+  "wextrap_A": {
+    "task": "A",
+    "label": "W<=8 -> W>8 um",
+    "run": "runs\\ood_wextrap_taskA",
+    "in_domain": {
+      "n": 1175,
+      "rel_l2_clean_median": 0.044784460216760635,
+      "rel_l2_clean_mean": 0.06437714397907257
+    },
+    "ood": {
+      "n": 325,
+      "rel_l2_clean_median": 0.05240129306912422,
+      "rel_l2_clean_mean": 0.06894078105688095
+    }
+  },
+  "wextrap_C": {
+    "task": "C",
+    "label": "W<=8 -> W>8 um",
+    "run": "runs\\ood_wextrap_taskC",
+    "in_domain": {
+      "n": 1175,
+      "rel_err_median": 0.046507008373737335,
+      "rel_err_mean": 0.08729357272386551,
+      "frac_within_5pct": 0.5302127659574468
+    },
+    "ood": {
+      "n": 325,
+      "rel_err_median": 0.09400174021720886,
+      "rel_err_mean": 0.09412314742803574,
+      "frac_within_5pct": 0.24307692307692308
+    }
+  },
+  "shape_C": {
+    "task": "C",
+    "label": "no-trapezoid -> trapezoid",
+    "run": "runs\\ood_shape_taskC",
+    "in_domain": {
+      "n": 1118,
+      "rel_err_median": 0.03909413516521454,
+      "rel_err_mean": 0.0837186872959137,
+      "frac_within_5pct": 0.5760286225402504
+    },
+    "ood": {
+      "n": 382,
+      "rel_err_median": 0.06459605693817139,
+      "rel_err_mean": 0.10665318369865417,
+      "frac_within_5pct": 0.38481675392670156
+    }
+  }
+}

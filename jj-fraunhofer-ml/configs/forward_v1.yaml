@@ -1,0 +1,35 @@
+# 正演模型 v1 配置（SI 单位）。对应 PLAN_v2.md §1。
+physics:
+  phi0: 2.067833848e-15   # Wb，磁通量子
+  d_eff: 1.0e-7           # m；v1 固定值（W 与 d_eff 简并，见 PLAN_v2.md §0.2）
+
+grid:
+  u_min: -8.0
+  u_max: 8.0
+  n_points: 257
+
+shapes:
+  - rect
+  - ellipse
+  - diamond
+  - trapezoid
+
+trapezoid:
+  min_slope: 0.2          # 斜坡下限，防止与矩形简并
+  max_slope: 0.4          # 斜坡上限，防止与菱形简并
+
+modulation:
+  families:
+    - fourier
+    - gmm
+  fourier:
+    k_max: 8
+    coeff_bound: 0.5      # sum(|a_k| + |b_k|) 上限
+  gmm:
+    n_bumps_min: 2
+    n_bumps_max: 4
+    sigma_range: [0.03, 0.15]    # 归一化到 W
+    mean_range: [-0.5, 0.5]      # 凸起中心（归一化到 W，可贴边）
+    amplitude_range: [-0.9, 1.5]
+
+seed: 0

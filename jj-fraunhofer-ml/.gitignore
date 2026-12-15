@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# 数据与运行产物（不入库；data/real 体积小且是 M10–M14 复现输入，例外入库）
+data/*
+!data/.gitkeep
+!data/real/
+!data/real/**
+runs/
+*.h5
+
+# 本机 DSH 沙箱辅助（不入库；见 ../HANDOVER.md §6）
+_sandbox_pytest_runner.py
+.tmp/
+.tmp_*/
+pytest-of-*/
+torchinductor_*/
+
+# Notebook
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

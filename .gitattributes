@@ -1,0 +1,17 @@
+# Normalize line endings for text files; keep binary assets untouched.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.h5 binary
+*.hdf5 binary
+*.pt binary
+*.pth binary
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.zip binary

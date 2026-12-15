@@ -1,0 +1,96 @@
+{
+  "trap_slope_accuracy": [
+    {
+      "bin": [
+        0.2,
+        0.25
+      ],
+      "n": 101,
+      "accuracy": 0.8613861386138614
+    },
+    {
+      "bin": [
+        0.25,
+        0.3
+      ],
+      "n": 86,
+      "accuracy": 0.8953488372093024
+    },
+    {
+      "bin": [
+        0.3,
+        0.35
+      ],
+      "n": 97,
+      "accuracy": 0.8247422680412371
+    },
+    {
+      "bin": [
+        0.35,
+        0.4
+      ],
+      "n": 98,
+      "accuracy": 0.7040816326530612
+    }
+  ],
+  "trapezoid_to_diamond_misclassified": 61,
+  "nn_curve_distance_by_pair": {
+    "rect-ellipse": {
+      "n": 124,
+      "median": 0.12744023650884628
+    },
+    "rect-diamond": {
+      "n": 8,
+      "median": 0.04854397103190422
+    },
+    "rect-trapezoid": {
+      "n": 3,
+      "median": 0.10827822238206863
+    },
+    "ellipse-diamond": {
+      "n": 53,
+      "median": 0.0694359838962555
+    },
+    "ellipse-trapezoid": {
+      "n": 78,
+      "median": 0.06871603429317474
+    },
+    "diamond-trapezoid": {
+      "n": 134,
+      "median": 0.05135034769773483
+    }
+  },
+  "nn_curve_distance_median_by_true_shape": {
+    "rect": 0.13103783130645752,
+    "ellipse": 0.07640242204070091,
+    "diamond": 0.04872341826558113,
+    "trapezoid": 0.060424450784921646
+  },
+  "deff_sensitivity": [
+    {
+      "d_eff_ratio": 0.9,
+      "median_signed_bias": -0.10598486661911011,
+      "median_abs_error": 0.10598486661911011
+    },
+    {
+      "d_eff_ratio": 0.95,
+      "median_signed_bias": -0.057563573122024536,
+      "median_abs_error": 0.05821302533149719
+    },
+    {
+      "d_eff_ratio": 1.0,
+      "median_signed_bias": -0.00840023159980774,
+      "median_abs_error": 0.02772831916809082
+    },
+    {
+      "d_eff_ratio": 1.05,
+      "median_signed_bias": 0.04048120975494385,
+      "median_abs_error": 0.05100002884864807
+    },
+    {
+      "d_eff_ratio": 1.1,
+      "median_signed_bias": 0.08914285898208618,
+      "median_abs_error": 0.09291911125183105
+    }
+  ]
+}

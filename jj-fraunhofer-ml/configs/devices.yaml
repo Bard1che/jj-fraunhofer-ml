@@ -1,0 +1,181 @@
+# 真实器件 / 材料栈注册表（M8 现实性审计，PLAN_v3 §3.4–§3.5）
+#
+# 每个数都带 grade 与 source：
+#   grade A = 论文正文/图注/版图明确给出，或能由 A 级量直接算出；
+#   grade B = 材料文献值（有可核对的出处，但非本器件实测）；
+#   grade C = 量级估算/待核（**不得**用于 headline 结论）；
+#   n/a     = 论文未给出，且无法安全估算。
+#
+# 全部长度单位 m 的换算在 data/devices.py 中做；本文件用 μm / nm / mT 便于对照原文。
+# 磁厚度 d_eff = L_j + λ_L1 + λ_L2（垂直膜面场几何；见 physics/applicability.py 文档）。
+
+version: "1.0"
+updated: "2026-11-03"
+note: >
+  三个实测器件来自 Ghatak 2018 (arXiv:1803.09976)、Suominen 2017 (PRB 95, 035307)、
+  Kim 2025 (arXiv:2510.03736)；两个"archetype"是工艺代表值，用来覆盖高 j_c / 高 λ_L
+  两个极端角落，**不是**具体器件。几何/电流密度缺项一律标 C 或 n/a，不做插值。
+
+materials:
+  al:
+    label: "Al（蒸发或外延薄膜）"
+    lambda_L_0_nm: {value: 16, grade: B, source: "Suominen2017 正文：λ_L = 16 nm（引 Khukhareva 1963）；Meservey & Schwartz 1969 同值"}
+    Tc_K: {value: 1.20, grade: B, source: "Al 块材 Tc = 1.18–1.20 K（教科书值）"}
+    d_sc_nm: {range: [30, 100], grade: C, source: "蒸发 Al 膜厚常见 30–100 nm；Ghatak 正文未给，只能按工艺估算"}
+    j_c_A_cm2: {range: [1.0e2, 1.0e4], grade: C, source: "半导体/TI 约瑟夫森结量级；本项目未做输运测量"}
+
+  nb:
+    label: "Nb（溅射薄膜，Nb/AlOx/Nb）"
+    lambda_L_0_nm: {value: 39, grade: B, source: "Nb 薄膜 λ_L(0) ≈ 39 nm（常规文献值；本项目未复核到原始测量）"}
+    Tc_K: {value: 9.2, grade: B, source: "Nb 块材 Tc = 9.2 K"}
+    d_sc_nm: {range: [50, 200], grade: C, source: "溅射 Nb 电极常见 50–200 nm"}
+    j_c_A_cm2: {range: [1.0e3, 1.0e6], grade: C, source: "Nb/AlOx/Nb 工艺 10³–10⁶ A/cm²（AlOx 透明度决定）"}
+
+  nbn:
+    label: "NbN（超薄氮化物）"
+    lambda_L_0_nm: {value: 200, grade: B, source: "NbN 薄膜 λ_L ≈ 150–250 nm；取 200 nm（PLAN_v3 §3.5；CERN-ACC-2014-0057 亦按 200 nm 估算）"}
+    Tc_K: {value: 16.0, grade: B, source: "NbN 薄膜 Tc = 10–16 K"}
+    d_sc_nm: {range: [5, 20], grade: C, source: "超导 NbN 薄膜典型 5–20 nm"}
+    j_c_A_cm2: {range: [1.0e4, 1.0e6], grade: C, source: "NbN 结工艺"}
+
+  nbti:
+    label: "NbTi（合金电极，Kim 2025）"
+    lambda_L_0_nm: {value: 100, grade: C, source: "NbTi 合金 λ_L 量级 ~100 nm；无器件级出处，仅作量级"}
+    Tc_K: {value: 9.0, grade: B, source: "NbTi 块材 Tc ≈ 9–10 K"}
+    d_sc_nm: {range: [50, 200], grade: C, source: "溅射 NbTi 电极"}
+    j_c_A_cm2: {range: [1.0e2, 1.0e4], grade: C, source: "Cd3As2 纳米带结，几何未知"}
+
+devices:
+  ghatak2018_dev1:
+    kind: device
+    label: "Ghatak 2018 Device 1（Al/Pt/BiSbTeSe2，Vg=0）"
+    material: al
+    reference: "S. Ghatak et al., Nano Lett. 2018, arXiv:1803.09976"
+    params:
+      W_um: {value: 2.9, grade: A, source: "Fig.1a 图注：junction with a width W = 2.9 μm"}
+      L_j_um: {value: 0.070, grade: A, source: "Fig.1a 图注 + 正文：电极间距 70 nm（SEM）"}
+      L_s_um: {value: 0.4, grade: B, source: "Fig.1a：两组 Pt/Al/Au 电极各 400 nm 宽；按沿电流方向的延伸理解（'wide' 有歧义）"}
+      d_film_nm: {value: 18, grade: A, source: "正文：BiSbTeSe2 薄片厚 ~18 nm（亦写 ~20 nm 或更薄）"}
+      d_sc_nm: {value: 50, grade: C, source: "Al 电极厚度正文未给；按蒸发 Al 30–100 nm 取中值（**待核 SI**）"}
+      lambda_L_nm: {value: 16, grade: B, source: "Al，见 materials.al"}
+      j_c_A_cm2: {value: 192, grade: B, source: "由 I_c = 0.39 μA（正文，Vg=0）与面积 W×L_j = 2.03e-13 m² 反推"}
+      T_K: {value: 0.008, grade: A, source: "正文：T = 8 mK"}
+    measured:
+      Ic_uA: {value: 0.39, grade: A, source: "正文：Vg=0 时 I_c = 0.39 μA"}
+      Rn_ohm: {value: 186, grade: A, source: "正文：R_N^{I-V} = 186 Ω"}
+      transparency: {value: 0.77, grade: A, source: "正文：OTBK 估计 T_J = 0.77"}
+      Delta_ueV: {value: 160, grade: A, source: "正文：Δ_Al = 160 μeV（MAR 拟合）"}
+      beta_c: {value: 1.0, grade: A, source: "正文：Stewart-McCumber βc ≈ 1，无回滞，'介于过阻尼与欠阻尼之间'（M9 2026-11-04 从 arXiv HTML 全文核对）"}
+      l_phi_nm_min: {value: 840, grade: A, source: "正文：MAR 峰指数到 12 ⇒ l_φ > 12L = 840 nm"}
+      xi_N_nm: {range: [76, 85], grade: A, source: "正文：ξ_N = sqrt(E_Th L²/Δ_Al)，E_Th = 187–236 μeV"}
+      dI_dB_mT: {value: 1.44, grade: B, source: "本项目 digitization（literature/ghatak2018_fig3a_ic.csv），Fig.3a Vg=40 V"}
+      geometric_expectation_mT: {value: 5.29, grade: A, source: "论文正文给出的几何预期（对应 d_eff ≈ 135 nm，**论文未写 d_eff 的组成**）；literature/README.md 有记录"}
+    notes: >
+      论文正文的器件 2–4 只有 SI Table S1 有尺寸，本轮无法访问；Kim/Suominen 类器件的
+      共性是 W/L_j ≫ 10，磁通聚焦不可忽略。
+      **Al 电极厚度正文仍未给出**（只写 Pt/Al/Au 与 "Pt 作缓冲、Au 防氧化"）⇒ d_sc 保持 C 级；
+      M9 于 2026-11-04 用 arXiv HTML 全文（ar5iv）核对，仍未找到该数。
+      **场方向**：正文用 B = 60 mT 压制 Al 的超导（"slightly above the critical field of the
+      Al electrodes"）。50 nm 量级 Al 膜的面内临界场在特斯拉量级，而垂直场临界场只有几十 mT，
+      因此该器件测 Fraunhofer 用的**几乎肯定是垂直膜面场**（本项目 d_eff = L_j+λ1+λ2 的定义）
+      ——这是推断，不是原文的一句话。另：βc ≈ 1 说明 V(I) 虽然无回滞（单值），但形状介于
+      过阻尼与欠阻尼之间，M9 的 sqrt 律 RSJ 只是近似。
+
+  suominen2017_dev:
+    kind: device
+    label: "Suominen 2017（Al/InAs 2DEG，Vg=0）"
+    material: al
+    reference: "H. J. Suominen et al., PRB 95, 035307 (2017), arXiv:1611.00190"
+    params:
+      W_um: {value: 1.5, grade: A, source: "Sec.II：lateral width W = 1.5 μm"}
+      L_j_um: {value: 0.45, grade: A, source: "Sec.II：contact separation L = 450 nm"}
+      L_s_um: {value: 10.0, grade: B, source: "Sec.III：实际接触长度 'on the order of 10 μm'（正文用它做 L_Al 截断）"}
+      d_film_nm: {value: 10, grade: A, source: "Sec.II：外延 Al 10 nm"}
+      d_sc_nm: {value: 10, grade: A, source: "同上（外延 Al 就是电极）"}
+      lambda_L_nm: {value: 16, grade: A, source: "正文明确给出 λ_L = 16 nm"}
+      j_c_A_cm2: {range: [1.0e2, 1.0e4], grade: n/a, source: "论文未给 I_c 绝对刻度（Fig.1e 为对数轴），只能给量级"}
+      T_K: {value: 0.030, grade: A, source: "Sec.II：稀释制冷机 base ~30 mK"}
+    measured:
+      Phi0_over_WL_mT: {value: 3.1, grade: A, source: "Fig.1(e) 正文：Φ0/(WL) = 3.1 mT（几何预期）"}
+      first_lobe_halfwidth_mT: {value: 0.97, grade: A, source: "Fig.1(e) 正文"}
+      flux_focusing_Gamma: {value: 3.0, grade: A, source: "Fig.1(d) 正文：低场 Γ ~ 3；理论 (2W/L)^{2/3} ~ 3.5"}
+      Bf_mT: {value: 8.2, grade: A, source: "Fig.1(d) 拟合：B_f = 8.2 mT（≈ B_c1 = 7.7 mT）"}
+      Bc1_mT: {value: 7.7, grade: A, source: "Appendix A 估算"}
+    notes: >
+      这是本项目能找到的**唯一给了实测磁通聚焦因子**的器件（Γ≈3，随场下降到 1）。
+      M9 的 η 先验应该以它为锚，而不是取 η ∈ [1,5] 的均匀先验。
+
+  kim2025_nanoribbon:
+    kind: device
+    label: "Kim 2025（NbTi/Cd3As2 纳米带）"
+    material: nbti
+    reference: "R.-H. Kim et al., arXiv:2510.03736 (2025)"
+    params:
+      W_um: {value: null, grade: n/a, source: "摘要未给几何；arXiv 无 HTML、PDF 不能直接取文"}
+      L_j_um: {value: null, grade: n/a, source: "同上"}
+      L_s_um: {value: null, grade: n/a, source: "同上"}
+      d_film_nm: {value: null, grade: n/a, source: "同上"}
+      d_sc_nm: {value: null, grade: n/a, source: "同上"}
+      lambda_L_nm: {value: 100, grade: C, source: "NbTi 量级，见 materials.nbti"}
+      j_c_A_cm2: {range: [1.0e2, 1.0e4], grade: n/a, source: "同上"}
+      T_K: {value: null, grade: n/a, source: "摘要未给"}
+    measured:
+      Delta_meV: {value: 1.10, grade: A, source: "摘要：Δ = 1.10 meV"}
+      transparency: {value: 0.77, grade: A, source: "摘要：τ = 0.77"}
+    notes: >
+      器件几何缺项 → 本轮**不算**适用域。它的价值在 node lifting（第三极小处）：
+      与 M10 的 CPR 谐波/非对称剖面模型比较直接相关。M10 必须补齐原始 PDF。
+
+  nb_alox_nb_archetype:
+    kind: archetype
+    label: "Nb/AlOx/Nb 工艺代表值（非具体器件）"
+    material: nb
+    reference: "PLAN_v3 §3.3 表；工艺量级"
+    params:
+      W_um: {value: 2.0, grade: C, source: "代表性结宽"}
+      L_j_um: {value: 0.20, grade: C, source: "AlOx 隧道结势垒间隙 0.1–0.3 μm"}
+      L_s_um: {value: 10.0, grade: C, source: "电极 pad 常见 10 μm"}
+      d_film_nm: {value: 100, grade: C, source: "见 materials.nb"}
+      d_sc_nm: {value: 100, grade: C, source: "同上"}
+      lambda_L_nm: {value: 39, grade: B, source: "见 materials.nb"}
+      j_c_A_cm2: {value: 1.0e5, grade: C, source: "AlOx 透明度中值；范围 10³–10⁶"}
+      T_K: {value: 0.30, grade: C, source: "典型 ^3He 温度"}
+    notes: >
+      用来展示"高 j_c 角落"：λ_J 会掉到 ~1 μm，W/λ_J > 1，自场不能忽略。
+
+  nbn_archetype:
+    kind: archetype
+    label: "NbN 超薄薄膜代表值（非具体器件）"
+    material: nbn
+    reference: "PLAN_v3 §3.3 表"
+    params:
+      W_um: {value: 2.0, grade: C, source: "代表性结宽"}
+      L_j_um: {value: 0.10, grade: C, source: "NbN 结势垒间隙"}
+      L_s_um: {value: 10.0, grade: C, source: "电极 pad 常见 10 μm"}
+      d_film_nm: {value: 10, grade: C, source: "见 materials.nbn"}
+      d_sc_nm: {value: 10, grade: C, source: "同上"}
+      lambda_L_nm: {value: 200, grade: B, source: "见 materials.nbn"}
+      j_c_A_cm2: {value: 1.0e5, grade: C, source: "NbN 结工艺中值"}
+      T_K: {value: 4.0, grade: C, source: "液氦温度"}
+    notes: >
+      PLAN_v3 §3.3 把这个角落标成 ✅（弱屏蔽）；按 Λ/W ≈ 4 应算"临界"而不是"适用"，
+      见 reports/M8_reality_audit.md §4。
+
+  project_v1_placeholder:
+    kind: placeholder
+    label: "本项目 v1/v2 的隐含'器件'（占位符，不是器件）"
+    material: al
+    reference: "PLAN_v2.md §1.4 / configs/forward_v1.yaml"
+    params:
+      W_um: {value: 2.0, grade: C, source: "W ~ U[0.5,10] μm 的中位数量级"}
+      L_j_um: {value: null, grade: n/a, source: "v1 不区分 L_j；d_eff 固定 100 nm"}
+      L_s_um: {value: null, grade: n/a, source: "v1/v2 的条带长度 L 由 λ=L/W 采样（0.1–2），无独立出处"}
+      d_eff_nm: {value: 100, grade: A, source: "configs/forward_v1.yaml：d_eff = 1e-7 m（**占位符**）"}
+      d_film_nm: {value: 50, grade: C, source: "按 Al 膜厚中值"}
+      d_sc_nm: {value: 50, grade: C, source: "同上"}
+      lambda_L_nm: {value: 16, grade: B, source: "Al，见 materials.al"}
+      j_c_A_cm2: {value: 1.0e3, grade: C, source: "未设；取量级"}
+      T_K: {value: 0.30, grade: C, source: "未设；典型值"}
+    notes: >
+      d_eff = 100 nm 是**固定占位符**：对 Ghatak（L_j=70 nm → 102 nm）偶然对，
+      对 Suominen（482 nm）差 4.7×，对 Nb（278 nm）差 2.8×，对 2 μm 结长的器件差 20×。

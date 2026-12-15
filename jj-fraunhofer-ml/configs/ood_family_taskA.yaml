@@ -1,0 +1,7 @@
+# OOD：仅用 Fourier 族训练，在 GMM 族上测试（分布外调制族）。
+base: taskA.yaml
+data_filter:
+  train: {families: [0]}
+  val: {families: [0]}
+  test: {families: [1]}
+output: runs/ood_family_taskA/

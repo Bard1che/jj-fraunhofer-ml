@@ -1,0 +1,86 @@
+{
+  "best_model": {
+    "ghatak2018:ghatak2018_fig3a": "M4_asym",
+    "ghatak2018:ghatak2018_fig3c": "M3_edge",
+    "ghatak2018:ghatak2018_fig3b": "M4_asym",
+    "ghatak2018:ghatak2018_fig3d": "M4_asym",
+    "suominen2017:suominen2017_fig1c": "M3_edge",
+    "kim2025:kim2025_Icplus": "M2_clem",
+    "kim2025:kim2025_Icminus": "M3_edge"
+  },
+  "loo": {
+    "ghatak2018:ghatak2018_fig3a": {
+      "held_out": "ghatak2018:ghatak2018_fig3a",
+      "train": [
+        "ghatak2018:ghatak2018_fig3c",
+        "ghatak2018:ghatak2018_fig3b"
+      ],
+      "theta_median_nm": 533.0303564439143,
+      "jitter_used": 0.0378724630506282,
+      "chi2_dof_own": 1.0155925489562563,
+      "chi2_dof_theta_transfer": 1.0204191100943303,
+      "chi2_dof_full_transfer": 1.0303955877029547,
+      "dchi2_theta": 3.894237697209064,
+      "dchi2_full": 10.836344817246982,
+      "a2": -0.2422897897848524,
+      "b1": 0.1431444514451023,
+      "n": 389
+    },
+    "ghatak2018:ghatak2018_fig3c": {
+      "held_out": "ghatak2018:ghatak2018_fig3c",
+      "train": [
+        "ghatak2018:ghatak2018_fig3a",
+        "ghatak2018:ghatak2018_fig3b"
+      ],
+      "theta_median_nm": 537.800631534795,
+      "jitter_used": 0.044724556902462485,
+      "chi2_dof_own": 1.060690258276205,
+      "chi2_dof_theta_transfer": 1.0650714957238476,
+      "chi2_dof_full_transfer": 1.0632640537463542,
+      "dchi2_theta": 3.755582084523155,
+      "dchi2_full": 6.271198388157188,
+      "a2": -0.26046615570426496,
+      "b1": 0.18267826089475414,
+      "n": 376
+    },
+    "ghatak2018:ghatak2018_fig3b": {
+      "held_out": "ghatak2018:ghatak2018_fig3b",
+      "train": [
+        "ghatak2018:ghatak2018_fig3a",
+        "ghatak2018:ghatak2018_fig3c"
+      ],
+      "theta_median_nm": 534.1494467106887,
+      "jitter_used": 0.03200895423005125,
+      "chi2_dof_own": 1.0294873492087082,
+      "chi2_dof_theta_transfer": 1.026280819807704,
+      "chi2_dof_full_transfer": 1.0190827207251347,
+      "dchi2_theta": 0.8276674084318074,
+      "dchi2_full": 1.120845522900538,
+      "a2": -0.2591682665082564,
+      "b1": 0.164750111917789,
+      "n": 387
+    }
+  },
+  "maxent": {
+    "corr": 0.6425631483626354,
+    "rms_frac": 0.270650788315954,
+    "paper_edge_max": 1.7743,
+    "ours_edge_max": 1.4816285537951097,
+    "paper_center": 0.6128,
+    "ours_center": 0.728093068270604
+  },
+  "n_curves": 7,
+  "papers": [
+    "ghatak2018",
+    "kim2025",
+    "suominen2017"
+  ],
+  "models": [
+    "M0_v1",
+    "M1_eta",
+    "M2_clem",
+    "M3_edge",
+    "M4_asym",
+    "M5_cpr"
+  ]
+}

@@ -1,0 +1,8 @@
+# OOD：训练 W <= 8 μm，测试 W > 8 μm（尺寸外推）。
+# T-A 的 W 只作为条件通道，曲线在 u 域与 W 无关；该实验检验条件通道的外推行为。
+base: taskA.yaml
+data_filter:
+  train: {max_w_um: 8.0}
+  val: {max_w_um: 8.0}
+  test: {min_w_um: 8.0}
+output: runs/ood_wextrap_taskA/

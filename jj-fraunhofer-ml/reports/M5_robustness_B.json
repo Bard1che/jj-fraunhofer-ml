@@ -1,0 +1,52 @@
+{
+  "task": "B",
+  "run": "runs\\taskB",
+  "noise": [
+    {
+      "accuracy": 0.9233333333333333,
+      "sigma": 0.0
+    },
+    {
+      "accuracy": 0.9226666666666666,
+      "sigma": 0.01
+    },
+    {
+      "accuracy": 0.922,
+      "sigma": 0.02
+    },
+    {
+      "accuracy": 0.9246666666666666,
+      "sigma": 0.03
+    },
+    {
+      "accuracy": 0.9233333333333333,
+      "sigma": 0.05
+    },
+    {
+      "accuracy": 0.924,
+      "sigma": 0.1
+    }
+  ],
+  "calibration": [
+    {
+      "accuracy": 0.8993333333333333,
+      "alpha": 0.98
+    },
+    {
+      "accuracy": 0.9233333333333333,
+      "alpha": 1.0
+    },
+    {
+      "accuracy": 0.8953333333333333,
+      "alpha": 1.02
+    },
+    {
+      "accuracy": 0.438,
+      "alpha": 1.05
+    },
+    {
+      "accuracy": 0.366,
+      "alpha": 1.1
+    }
+  ]
+}

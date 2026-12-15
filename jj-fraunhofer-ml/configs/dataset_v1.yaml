@@ -1,0 +1,32 @@
+# 数据集 v1 生成配置。对应 PLAN_v2.md §3。
+forward_config: configs/forward_v1.yaml
+
+n_samples: 10000
+sampling: lhs
+
+geometry:
+  W_um: [0.5, 10.0]
+  shape_weights:
+    rect: 0.25
+    ellipse: 0.25
+    diamond: 0.25
+    trapezoid: 0.25
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+noise:
+  enabled: true
+  sigma_mult_range: [0.005, 0.05]   # 乘性噪声
+  offset_frac: 0.02                 # 基线偏移
+  B_scale_range: [0.98, 1.02]       # B 轴标定
+  B_offset_range: [-0.05, 0.05]     # 以 u 为单位
+  asym_frac: 0.0                    # 非对称项幅度（0 表示关闭）
+
+rho_grid:
+  n_points: 64
+
+output: data/v1/dataset.h5
+seed: 0

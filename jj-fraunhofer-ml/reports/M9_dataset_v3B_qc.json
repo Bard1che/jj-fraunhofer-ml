@@ -1,0 +1,49 @@
+{
+  "path": "data/v3/dataset_B.h5",
+  "file_mb": 22.69,
+  "version": "3.0",
+  "forward_model": "v3(screening=none,eta=constant)",
+  "axis": "b",
+  "n_samples": 1000,
+  "split": {
+    "train": 596,
+    "val": 127,
+    "test": 277
+  },
+  "ood": 150,
+  "materials": {
+    "0": 350,
+    "1": 350,
+    "2": 150,
+    "3": 150
+  },
+  "W_um": [
+    0.501,
+    1.257,
+    2.996
+  ],
+  "d_eff_nm_median": 422.1,
+  "eta_median": 2.225,
+  "T_over_Tc_range": [
+    0.022,
+    0.849
+  ],
+  "c2_abs_median": 0.1405,
+  "c3_abs_median": 0.0727,
+  "min_Ic": 0.0,
+  "min_Ic_clean": 2.7773317924584262e-05,
+  "max_abs_rho_integral_error": 1.088021295281294e-08,
+  "asymmetry_median": 0.1052,
+  "asymmetry_p90": 0.2435,
+  "b_per_u_T_median_mT": 1.89456,
+  "applicability": {
+    "pearl_min_ratio_median": 0.0522,
+    "pearl_frac_weak_screening": 0.081,
+    "self_field_median": 0.338,
+    "self_field_frac_flagged": 0.423,
+    "ell_median": 0.001,
+    "ell_frac_ok": 0.925
+  },
+  "points_per_period": 47.0,
+  "generation_seconds": 8.65
+}

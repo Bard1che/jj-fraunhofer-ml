@@ -1,0 +1,36 @@
+﻿# 数据集 v1.1：镜像对称先验（M3 镜像审计后的决策，见 reports/M3_baselines.md）。
+# 与 dataset_v1.yaml 的唯一区别：symmetry: mirror + 输出路径 / 版本号。
+forward_config: configs/forward_v1.yaml
+version: "1.1-small"
+symmetry: mirror
+
+n_samples: 1000
+sampling: lhs
+
+geometry:
+  W_um: [0.5, 10.0]
+  shape_weights:
+    rect: 0.25
+    ellipse: 0.25
+    diamond: 0.25
+    trapezoid: 0.25
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+noise:
+  enabled: true
+  sigma_mult_range: [0.005, 0.05]
+  offset_frac: 0.02
+  B_scale_range: [0.98, 1.02]
+  B_offset_range: [-0.05, 0.05]
+  asym_frac: 0.0
+
+rho_grid:
+  n_points: 64
+
+output: data/v1_1_small/dataset.h5
+seed: 0
+

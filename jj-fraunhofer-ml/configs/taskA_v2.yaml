@@ -1,0 +1,25 @@
+# T-A（v2 重训对照）：与 taskA.yaml 完全同架构/同超参，只把数据集换成 v2。
+# 目的：区分"v1 模型不适应 v2 物理"与"v2 物理本身不可学"。
+task: A
+dataset: data/v2/dataset.h5
+
+model:
+  name: cnn1d_inverter
+  in_channels: 7
+  out_dim: 64
+  channels: [32, 64, 96]
+  dropout: 0.1
+
+training:
+  epochs: 120
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 25
+  seed: 0
+
+loss:
+  mse_weight: 1.0
+  forward_weight: 0.1
+
+output: runs/taskA_v2/

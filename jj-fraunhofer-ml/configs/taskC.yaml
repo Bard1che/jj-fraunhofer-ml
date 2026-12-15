@@ -1,0 +1,22 @@
+# T-C：尺寸回归（固定 B 轴，d_eff 固定；仅当 d_eff 已知时 W 可辨识）。
+# 对应 PLAN_v2.md §2（M4）；固定 B 表示见 configs/dataset_tc.yaml（M5 修正）。
+task: C
+dataset: data/v1_1_tc/dataset.h5
+
+model:
+  name: cnn1d_regressor
+  in_channels: 3
+  channels: [32, 64, 96]
+  dropout: 0.1
+
+training:
+  epochs: 80
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  early_stop_patience: 15
+  seed: 0
+
+baseline: fft_zero_spacing
+
+output: runs/taskC/

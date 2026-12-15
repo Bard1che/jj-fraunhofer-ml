@@ -1,0 +1,77 @@
+{
+  "paper": "S. Ghatak et al., Nano Lett. 2018, DOI 10.1021/acs.nanolett.8b02029 (arXiv:1803.09976)",
+  "device": "ghatak2018_dev1",
+  "figure": "Fig.3",
+  "W_um": 2.9,
+  "L_j_um": 0.07,
+  "lambda_L_nm": 16.0,
+  "T_K": 0.008,
+  "field_orientation": "perpendicular to film (inferred, see configs/devices.yaml notes)",
+  "digitization": "New-Fig3.pdf（arXiv e-print 源）300 dpi 渲染；panel 由黑色框线定位（x:83..476 ↔ 0–16 mT，y: 框底=0、框顶=i_max）；Ic 取作者红色 MaxEnt 拟合虚线的每列最低点（避箭头），虚线缺口插值 + 局部中值去尖刺；另用 dV/dI=0 的深蓝块上边界（dark）作独立诊断。",
+  "curves": [
+    {
+      "id": "ghatak2018_fig3a",
+      "file": "fig3a_vgp40.csv",
+      "Vg_V": 40,
+      "source": "red_fit",
+      "B_mT": [
+        0.0,
+        16.0
+      ],
+      "n": 394,
+      "i_max_nA": 600.0,
+      "ic_max_nA": 546.8085106382979,
+      "sigma_model": "sqrt((1.5px*2.128)^2 + (hypot(0.02,0.091)*Ic)^2)",
+      "n_clipped": 0,
+      "dark_boundary_median_dev": -0.04878048780487798
+    },
+    {
+      "id": "ghatak2018_fig3c",
+      "file": "fig3c_vgm60.csv",
+      "Vg_V": -60,
+      "source": "red_fit",
+      "B_mT": [
+        0.0,
+        16.0
+      ],
+      "n": 394,
+      "i_max_nA": 200.0,
+      "ic_max_nA": 152.8169014084507,
+      "sigma_model": "sqrt((1.5px*0.704)^2 + (hypot(0.02,0.250)*Ic)^2)",
+      "n_clipped": 0,
+      "dark_boundary_median_dev": -0.461484593837535
+    },
+    {
+      "id": "ghatak2018_fig3b",
+      "file": "fig3b_vgp0.csv",
+      "Vg_V": 0,
+      "source": "red_fit",
+      "B_mT": [
+        0.0,
+        16.0
+      ],
+      "n": 394,
+      "i_max_nA": 500.0,
+      "ic_max_nA": 397.16312056737587,
+      "sigma_model": "sqrt((1.5px*1.773)^2 + (hypot(0.02,0.119)*Ic)^2)",
+      "n_clipped": 0,
+      "dark_boundary_median_dev": -0.0625
+    },
+    {
+      "id": "ghatak2018_fig3d",
+      "file": "fig3d_vgm80.csv",
+      "Vg_V": -80,
+      "source": "dark_boundary",
+      "B_mT": [
+        0.0,
+        16.0
+      ],
+      "n": 394,
+      "i_max_nA": 120.0,
+      "ic_max_nA": 59.154929577464785,
+      "sigma_model": "sqrt((1.5px*0.423)^2 + (hypot(0.02,0.050)*Ic)^2)",
+      "n_clipped": 0,
+      "dark_boundary_median_dev": 0.0
+    }
+  ]
+}

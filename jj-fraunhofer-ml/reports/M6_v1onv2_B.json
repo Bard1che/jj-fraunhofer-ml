@@ -1,0 +1,150 @@
+{
+  "task": "B",
+  "runs": [
+    "runs/taskB",
+    "runs/taskB_s1",
+    "runs/taskB_s2"
+  ],
+  "dataset": "data/v2/dataset.h5",
+  "on_eval_dataset": {
+    "n": 150,
+    "accuracy": 0.4066666666666667,
+    "macro_f1": 0.3961815358554488,
+    "accuracy_clean": 0.35333333333333333,
+    "macro_f1_clean": 0.3335494807566963,
+    "confusion": [
+      [
+        34,
+        0,
+        0,
+        0
+      ],
+      [
+        30,
+        7,
+        0,
+        0
+      ],
+      [
+        4,
+        15,
+        12,
+        1
+      ],
+      [
+        8,
+        29,
+        2,
+        8
+      ]
+    ]
+  },
+  "by_lambda": [
+    {
+      "lambda": [
+        0.1,
+        0.2
+      ],
+      "n": 36,
+      "median_err": 0.0,
+      "mean_err": 0.3333333333333333,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "lambda": [
+        0.2,
+        0.35
+      ],
+      "n": 26,
+      "median_err": 1.0,
+      "mean_err": 0.6538461538461539,
+      "accuracy": 0.34615384615384615
+    },
+    {
+      "lambda": [
+        0.35,
+        0.6
+      ],
+      "n": 23,
+      "median_err": 1.0,
+      "mean_err": 0.6956521739130435,
+      "accuracy": 0.30434782608695654
+    },
+    {
+      "lambda": [
+        0.6,
+        1.0
+      ],
+      "n": 22,
+      "median_err": 1.0,
+      "mean_err": 0.6363636363636364,
+      "accuracy": 0.36363636363636365
+    },
+    {
+      "lambda": [
+        1.0,
+        2.01
+      ],
+      "n": 43,
+      "median_err": 1.0,
+      "mean_err": 0.6976744186046512,
+      "accuracy": 0.3023255813953488
+    }
+  ],
+  "by_shape": {
+    "rect": {
+      "n": 34,
+      "median_err": 0.0,
+      "mean_lambda": 0.8183106780052185
+    },
+    "ellipse": {
+      "n": 37,
+      "median_err": 1.0,
+      "mean_lambda": 0.6145405769348145
+    },
+    "diamond": {
+      "n": 32,
+      "median_err": 1.0,
+      "mean_lambda": 0.6019198894500732
+    },
+    "trapezoid": {
+      "n": 47,
+      "median_err": 1.0,
+      "mean_lambda": 0.691063404083252
+    }
+  },
+  "on_control_v1_1": {
+    "n": 1500,
+    "accuracy": 0.9113333333333333,
+    "macro_f1": 0.9121762932257331,
+    "accuracy_clean": 0.9273333333333333,
+    "macro_f1_clean": 0.928252318699046,
+    "confusion": [
+      [
+        359,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        372,
+        3,
+        4
+      ],
+      [
+        0,
+        3,
+        320,
+        54
+      ],
+      [
+        0,
+        9,
+        57,
+        316
+      ]
+    ]
+  },
+  "figure": "reports\\figs\\M6_v1onv2_B.png"
+}

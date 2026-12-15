@@ -1,0 +1,9 @@
+# OOD：训练时留出梯形（shape=3），测试只在梯形上（跨形状泛化）。
+# 说明：T-C 输入不含形状标签，因此这是自然的"未见剖面族"泛化测试；
+# T-A 的形状是已知输入（one-hot），T-B 是分类任务，均不适用该实验。
+base: taskC.yaml
+data_filter:
+  train: {exclude_shape: 3}
+  val: {exclude_shape: 3}
+  test: {only_shape: 3}
+output: runs/ood_shape_taskC/

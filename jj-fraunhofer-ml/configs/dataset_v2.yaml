@@ -1,0 +1,41 @@
+# 数据集 v2：Clem 2010 有限条带屏蔽修正（M6）。
+# 与 dataset_v1_1.yaml 的唯一区别：
+#   1) 正演换成 physics.forward_v2（相位剖面 g(v;λ) 取代线性 2v）；
+#   2) 新增几何参数 λ = L/W 的采样（条带长度 L 首次进入图案）。
+# 剖面先验（镜像对称）、形状/W 分布、噪声模型、split 比例全部与 v1.1 一致，
+# 以便做"同分布、换物理"的跨模型泛化比较。
+forward_config: configs/forward_v1.yaml
+version: "2.0-clem"
+symmetry: mirror
+
+n_samples: 1000
+sampling: lhs
+
+geometry:
+  W_um: [0.5, 10.0]
+  # λ = L/W：对数均匀。λ ≳ 2 后 tanh 饱和（效应停止增长），λ ≲ 0.1 时退回 v1。
+  L_over_W: [0.1, 2.0]
+  shape_weights:
+    rect: 0.25
+    ellipse: 0.25
+    diamond: 0.25
+    trapezoid: 0.25
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+noise:
+  enabled: true
+  sigma_mult_range: [0.005, 0.05]
+  offset_frac: 0.02
+  B_scale_range: [0.98, 1.02]
+  B_offset_range: [-0.05, 0.05]
+  asym_frac: 0.0
+
+rho_grid:
+  n_points: 64
+
+output: data/v2/dataset.h5
+seed: 0

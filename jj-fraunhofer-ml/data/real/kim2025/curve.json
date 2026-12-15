@@ -1,0 +1,39 @@
+{
+  "paper": "R.-H. Kim et al., arXiv:2510.03736 (2025)",
+  "device": "kim2025_nanoribbon_J1",
+  "figure": "Fig.4(a)",
+  "W_nm": 317.0,
+  "L_j_nm": 125.0,
+  "lambda_L_nm": 67.0,
+  "d_eff_nm": 258.0,
+  "T_K": 2.7,
+  "field_orientation": "perpendicular to substrate (B_z)",
+  "digitization": "PDF 第 18 页的矢量圆点（fill=red/blue 的填充路径）取中心，轴标定来自文字层刻度标签（x: 0/50/100 mT → 143.0/204.7/266.5 pt；y: 2/1/0/−1/−2 μA → 174.5/208.2/242.0/275.7/309.4 pt）。Ic+ 必须 ≥0、Ic− 必须 ≤0 作为物理解理过滤（剔除图例与插图点）。",
+  "caveat": "Ic+ 与 Ic− 是同一 B 下的两个临界电流；本项目 v3 正演只给单条 Ic(B)，且严格满足 Ic+ = |Ic−|，因此 Ic+/Ic− 的劈裂是本轮模型解释不了的部分（报告里作为模型残差单独报）。",
+  "curves": [
+    {
+      "id": "kim2025_Icplus",
+      "file": "fig4a_icplus.csv",
+      "source": "vector_marker",
+      "B_mT": [
+        -19.56,
+        119.61
+      ],
+      "n": 229,
+      "ic_max_nA": 1667.4978453069396,
+      "sigma_model": "sqrt((10 nA)^2 + (0.03 Ic)^2)"
+    },
+    {
+      "id": "kim2025_Icminus",
+      "file": "fig4a_icminus.csv",
+      "source": "vector_marker",
+      "B_mT": [
+        -19.56,
+        119.609
+      ],
+      "n": 356,
+      "ic_max_nA": 1700.6798288293298,
+      "sigma_model": "sqrt((10 nA)^2 + (0.03 Ic)^2)"
+    }
+  ]
+}

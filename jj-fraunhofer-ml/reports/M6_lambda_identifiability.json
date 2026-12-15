@@ -1,0 +1,91 @@
+{
+  "n": 150,
+  "lambda_range": [
+    0.10304142534732819,
+    1.9780898094177246
+  ],
+  "fit_rel_err_median": 0.16240921834351796,
+  "fit_rel_err_mean": 0.2249249188302104,
+  "fit_rel_err_p90": 0.5372331708870349,
+  "frac_within_10pct": 0.38,
+  "frac_within_20pct": 0.5933333333333334,
+  "fit_rel_err_clean_median": 0.005349281748493305,
+  "fit_rel_err_clean_mean": 0.0054527846226243085,
+  "fit_rel_err_clean_p90": 0.009451815379170933,
+  "frac_within_10pct_clean": 1.0,
+  "frac_within_20pct_clean": 1.0,
+  "fit_rel_err_by_shape": {
+    "rect": {
+      "n": 34,
+      "median_rel_err": 0.17398011693459503,
+      "median_lambda": 0.709318995475769
+    },
+    "ellipse": {
+      "n": 37,
+      "median_rel_err": 0.15530920779716584,
+      "median_lambda": 0.48741284012794495
+    },
+    "diamond": {
+      "n": 32,
+      "median_rel_err": 0.16829807538600214,
+      "median_lambda": 0.42424868047237396
+    },
+    "trapezoid": {
+      "n": 47,
+      "median_rel_err": 0.16778615796076723,
+      "median_lambda": 0.42143622040748596
+    }
+  },
+  "fit_rel_err_by_lambda": [
+    {
+      "lambda": [
+        0.1,
+        0.2
+      ],
+      "n": 36,
+      "median_rel_err_noisy": 0.323804888072509,
+      "median_rel_err_clean": 0.006799260184654022
+    },
+    {
+      "lambda": [
+        0.2,
+        0.35
+      ],
+      "n": 26,
+      "median_rel_err_noisy": 0.19222796662980957,
+      "median_rel_err_clean": 0.004558667807295971
+    },
+    {
+      "lambda": [
+        0.35,
+        0.6
+      ],
+      "n": 23,
+      "median_rel_err_noisy": 0.08252065817044882,
+      "median_rel_err_clean": 0.005972944288603106
+    },
+    {
+      "lambda": [
+        0.6,
+        1.0
+      ],
+      "n": 22,
+      "median_rel_err_noisy": 0.052503650484722705,
+      "median_rel_err_clean": 0.004362307752457072
+    },
+    {
+      "lambda": [
+        1.0,
+        2.01
+      ],
+      "n": 43,
+      "median_rel_err_noisy": 0.18847904187566264,
+      "median_rel_err_clean": 0.00529627007301057
+    }
+  ],
+  "curve_residual_v1_median": 0.17278752450373808,
+  "curve_residual_v2_median": 0.06700232397604446,
+  "curve_distance_lambda_0.15_vs_1.5_median": 0.2085258566482198,
+  "curve_distance_across_shapes_median": 0.3268405811521778,
+  "figure": "reports\\figs\\M6_lambda_fit.png"
+}
